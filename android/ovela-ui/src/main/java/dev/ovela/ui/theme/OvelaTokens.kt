@@ -99,9 +99,9 @@ data class OvelaMotion(
     val expandStiffness: Float = 400f,
     val sheetDampingRatio: Float = 0.85f,
     val sheetStiffness: Float = 420f,
-    val dismissDurationMs: Int = 220,
-    val backdropCrossfadeMs: Int = 800,
-    val fastFadeMs: Int = 140
+    val dismissDurationMs: Int = 180,
+    val backdropCrossfadeMs: Int = 700,
+    val fastFadeMs: Int = 120
 ) {
     fun <T> expandSpring(visibilityThreshold: T? = null): SpringSpec<T> = spring(
         dampingRatio = expandDampingRatio,
@@ -127,9 +127,9 @@ data class OvelaTypography(
     val display: TextStyle = TextStyle(
         fontFamily = FontFamily.Default,
         fontWeight = FontWeight.ExtraBold,
-        fontSize = 28.sp,
-        lineHeight = 34.sp,
-        letterSpacing = (-0.4).sp
+        fontSize = 34.sp,
+        lineHeight = 40.sp,
+        letterSpacing = (-0.6).sp
     ),
     val headline: TextStyle = TextStyle(
         fontFamily = FontFamily.Default,

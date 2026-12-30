@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -110,7 +111,8 @@ fun <T> OvelaSegmentedControl(
                     .clip(OvelaTheme.shapes.xs)
                     .background(bg)
                     .clickable { onSelect(option) }
-                    .padding(horizontal = OvelaTheme.spacing.sm, vertical = OvelaTheme.spacing.sm),
+                    .heightIn(min = 40.dp)
+                    .padding(horizontal = OvelaTheme.spacing.md, vertical = OvelaTheme.spacing.sm),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
@@ -170,7 +172,7 @@ fun OvelaChip(
                 tint = fg,
                 modifier = Modifier.size(15.dp)
             )
-            Spacer(modifier = Modifier.width(6.dp))
+            Spacer(modifier = Modifier.width(OvelaTheme.spacing.sm))
         }
         Text(
             text = label,

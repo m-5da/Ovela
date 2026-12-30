@@ -30,11 +30,6 @@
             <h1 class="ovela-display" id="pageTitle">Ovela</h1>
             <p class="ovela-caption" id="pageSubtitle">Monochrome Glass UI · Web</p>
           </div>
-          <div class="ovela-topbar-actions">
-            <button class="ovela-icon-btn ovela-icon-btn--circle" id="sparkleBtn" title="Toast Demo" aria-label="Show toast notification">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l2.1 5.9L20 12l-5.9 2.1L12 20l-2.1-5.9L4 12l5.9-2.1L12 4z"/></svg>
-            </button>
-          </div>
         </div>
         <nav class="ovela-rail-nav" id="railSubNav" aria-label="Section Filter"></nav>
       </header>
@@ -100,7 +95,7 @@
                       <button class="ovela-segment" role="tab" aria-selected="false">Custom</button>
                       <button class="ovela-segment" role="tab" aria-selected="false">Direct</button>
                     </div>
-                    <div>
+                    <div class="ovela-stack ovela-stack--sm">
                       <div class="row-between">
                         <span class="ovela-caption">Intensity (hover/drag to expand 2px → 8px)</span>
                         <span class="ovela-label" id="intensityValue">85%</span>
@@ -115,7 +110,7 @@
             <div class="ovela-card" data-section="typography">
               <div class="ovela-section-header">Typography Scale (5-Step Spacing: 4 / 8 / 16 / 24 / 32px)</div>
               <div class="typo-stack">
-                <p class="ovela-display">Display 28px</p>
+                <p class="ovela-display">Display 34px</p>
                 <p class="ovela-headline">Headline 20px</p>
                 <p class="ovela-title">Title 18px</p>
                 <p class="ovela-subtitle">Subtitle 15px</p>
@@ -171,7 +166,7 @@
             <div class="ovela-card" data-section="buttons">
               <div class="ovela-section-header">Buttons</div>
               <div class="ovela-btn-row">
-                <button class="ovela-btn ovela-btn--primary" data-toast="Primary tapped|success">✓ Primary</button>
+                <button class="ovela-btn ovela-btn--primary" data-toast="Primary tapped|success">Primary</button>
                 <button class="ovela-btn ovela-btn--tonal" data-toast="Tonal glass tapped|info">Tonal Glass</button>
                 <button class="ovela-btn ovela-btn--secondary" data-toast="Secondary tapped|info">Secondary</button>
                 <button class="ovela-btn ovela-btn--ghost" data-toast="Ghost tapped|info">Ghost</button>
@@ -181,11 +176,13 @@
 
             <div class="ovela-card" data-section="controls">
               <div class="ovela-section-header">Slider & Progress</div>
-              <div class="row-between">
-                <span class="ovela-caption">Tactile Slider (2px → 8px)</span>
-                <span class="ovela-label" id="formSliderLabel">65%</span>
+              <div class="ovela-stack ovela-stack--sm">
+                <div class="row-between">
+                  <span class="ovela-caption">Tactile Slider (2px → 8px)</span>
+                  <span class="ovela-label" id="formSliderLabel">65%</span>
+                </div>
+                <input type="range" class="ovela-slider" id="formSlider" min="0" max="100" value="65" />
               </div>
-              <input type="range" class="ovela-slider" id="formSlider" min="0" max="100" value="65" />
               <div class="ovela-progress" id="formProgressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65">
                 <div class="ovela-progress-fill" id="formProgress" style="width: 65%"></div>
               </div>
@@ -273,18 +270,17 @@
             <!-- Broadcast Settings + Select Boxes -->
             <div class="ovela-card" data-section="broadcast">
               <div class="ovela-section-header">Broadcast & Access Settings</div>
-              <div class="ovela-row">
-                <div>
-                  <div class="ovela-subtitle">CLARO Radio CAST</div>
-                  <div class="ovela-caption">Enable live HLS stream packaging on port 8443</div>
+              <label class="ovela-list-item ovela-list-item--glass ovela-list-item--clickable">
+                <div class="ovela-list-item-body">
+                  <span class="ovela-subtitle">Live Stream CAST</span>
+                  <span class="ovela-caption">Enable live HLS stream packaging on port 8443</span>
                 </div>
-                <label class="ovela-switch">
+                <span class="ovela-switch">
                   <input type="checkbox" checked />
                   <span class="ovela-switch-track"></span>
                   <span class="ovela-switch-thumb"></span>
-                </label>
-              </div>
-              <hr class="ovela-divider" />
+                </span>
+              </label>
               <div class="ovela-grid ovela-grid--2">
                 <div class="ovela-field">
                   <label class="ovela-field-label" for="bitrateSelect">Output Profile</label>
@@ -536,7 +532,7 @@
         </div>
         <div class="ovela-btn-row">
           <button class="ovela-btn ovela-btn--danger" style="flex:1" id="sheetDeleteBtn">Delete</button>
-          <button class="ovela-btn ovela-btn--primary" style="flex:1" id="sheetSaveBtn">✓ Save</button>
+          <button class="ovela-btn ovela-btn--primary" style="flex:1" id="sheetSaveBtn">Save</button>
         </div>
       </div>
     </div>
@@ -595,17 +591,17 @@
     const ambientGlowToggle = document.getElementById("ambientGlowToggle");
     let currentPreset = "art";
 
-    // Procedural data URL for Pre-Blur Art preset
+    // Procedural data URL for Pre-Blur Art preset (CLARO airy mid-tone glass luminance)
     function createSampleArtUrl() {
       const c = document.createElement("canvas");
       c.width = 256; c.height = 256;
       const ctx = c.getContext("2d");
-      ctx.fillStyle = "#0c1020";
+      ctx.fillStyle = "#4b474a";
       ctx.fillRect(0, 0, 256, 256);
       const blobs = [
-        [64, 64, 160, "#3b4cca"],
-        [205, 90, 150, "#c23b72"],
-        [128, 218, 150, "#0f766e"]
+        [64, 64, 184, "#7b86a8"],
+        [205, 90, 174, "#c49e8e"],
+        [128, 218, 174, "#6b8a88"]
       ];
       for (const [x, y, r, color] of blobs) {
         const g = ctx.createRadialGradient(x, y, 0, x, y, r);
@@ -806,9 +802,6 @@
     });
 
     // Toast triggers
-    document.getElementById("sparkleBtn").addEventListener("click", () => {
-      showOvelaToast("Ovela Web v0.1 ready", "info");
-    });
     document.getElementById("folderTileBtn").addEventListener("click", () => {
       showOvelaToast("Local file picker tapped", "info");
     });

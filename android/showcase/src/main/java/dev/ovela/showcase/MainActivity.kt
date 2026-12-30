@@ -29,8 +29,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Folder
@@ -63,7 +61,6 @@ import dev.ovela.ui.components.OvelaButton
 import dev.ovela.ui.components.OvelaButtonVariant
 import dev.ovela.ui.components.OvelaCard
 import dev.ovela.ui.components.OvelaChip
-import dev.ovela.ui.components.OvelaCircleIconButton
 import dev.ovela.ui.components.OvelaCollapsibleCard
 import dev.ovela.ui.components.OvelaDialog
 import dev.ovela.ui.components.OvelaDialogAction
@@ -118,26 +115,26 @@ private fun createSampleArtworkBitmap(): Bitmap {
     val size = 256
     val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(bmp)
-    canvas.drawColor(Color(0xFF0C1020).toArgb())
+    canvas.drawColor(Color(0xFF4B474A).toArgb())
 
     val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     paint.shader = RadialGradient(
-        size * 0.25f, size * 0.25f, size * 0.65f,
-        intArrayOf(Color(0xFF3B4CCA).toArgb(), Color.Transparent.toArgb()),
+        size * 0.25f, size * 0.25f, size * 0.72f,
+        intArrayOf(Color(0xFF7B86A8).toArgb(), Color.Transparent.toArgb()),
         null, Shader.TileMode.CLAMP
     )
     canvas.drawRect(0f, 0f, size.toFloat(), size.toFloat(), paint)
 
     paint.shader = RadialGradient(
-        size * 0.8f, size * 0.35f, size * 0.6f,
-        intArrayOf(Color(0xFFC23B72).toArgb(), Color.Transparent.toArgb()),
+        size * 0.8f, size * 0.35f, size * 0.68f,
+        intArrayOf(Color(0xFFC49E8E).toArgb(), Color.Transparent.toArgb()),
         null, Shader.TileMode.CLAMP
     )
     canvas.drawRect(0f, 0f, size.toFloat(), size.toFloat(), paint)
 
     paint.shader = RadialGradient(
-        size * 0.5f, size * 0.85f, size * 0.6f,
-        intArrayOf(Color(0xFF0F766E).toArgb(), Color.Transparent.toArgb()),
+        size * 0.5f, size * 0.85f, size * 0.68f,
+        intArrayOf(Color(0xFF6B8A88).toArgb(), Color.Transparent.toArgb()),
         null, Shader.TileMode.CLAMP
     )
     canvas.drawRect(0f, 0f, size.toFloat(), size.toFloat(), paint)
@@ -280,11 +277,6 @@ private fun ThemeAndBackdropTab(
                         label = if (collapsibleHeaderEnabled) "Header" else "BlurEdge",
                         selected = collapsibleHeaderEnabled,
                         onClick = { onToggleCollapsibleHeader(!collapsibleHeaderEnabled) }
-                    )
-                    OvelaCircleIconButton(
-                        icon = Icons.Rounded.AutoAwesome,
-                        contentDescription = "Toast",
-                        onClick = { toast?.show("Ovela v0.2 · CLARO-aligned", OvelaToastTone.Info) }
                     )
                 }
             )
@@ -553,7 +545,6 @@ private fun FormsAndControlsTab(
                     OvelaButton(
                         text = "Primary",
                         variant = OvelaButtonVariant.Primary,
-                        leadingIcon = Icons.Rounded.Check,
                         onClick = { toast?.show("Primary tapped", OvelaToastTone.Success) }
                     )
                     OvelaButton(
@@ -574,7 +565,6 @@ private fun FormsAndControlsTab(
                     OvelaButton(
                         text = "Delete",
                         variant = OvelaButtonVariant.Danger,
-                        leadingIcon = Icons.Rounded.Delete,
                         onClick = { toast?.show("Danger action", OvelaToastTone.Danger) }
                     )
                     OvelaButton(
@@ -930,7 +920,6 @@ private fun SurfacesAndOverlaysTab(
                         OvelaButton(
                             text = "Delete",
                             variant = OvelaButtonVariant.Danger,
-                            leadingIcon = Icons.Rounded.Delete,
                             modifier = Modifier.weight(1f),
                             onClick = {
                                 toast?.show("Deleted '$editorTitle'", OvelaToastTone.Danger)
@@ -940,7 +929,6 @@ private fun SurfacesAndOverlaysTab(
                         OvelaButton(
                             text = "Save",
                             variant = OvelaButtonVariant.Primary,
-                            leadingIcon = Icons.Rounded.Check,
                             modifier = Modifier.weight(1f),
                             onClick = {
                                 toast?.show("Saved '$editorTitle' ($editorVisibility)", OvelaToastTone.Success)

@@ -99,7 +99,11 @@ fun OvelaToastHost(
         modifier = modifier
             .fillMaxSize()
             .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
-            .padding(bottom = 80.dp, start = 20.dp, end = 20.dp),
+            .padding(
+                bottom = 80.dp,
+                start = OvelaTheme.spacing.md,
+                end = OvelaTheme.spacing.md
+            ),
         contentAlignment = Alignment.BottomCenter
     ) {
         AnimatedVisibility(
@@ -121,7 +125,7 @@ fun OvelaToastHost(
                         .clip(shape)
                         .background(colors.floating.copy(alpha = 0.84f))
                         .border(OvelaTheme.glass.borderWidth, colors.borderRegular, shape)
-                        .padding(horizontal = 16.dp, vertical = 10.dp),
+                        .padding(horizontal = OvelaTheme.spacing.md, vertical = OvelaTheme.spacing.sm),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(

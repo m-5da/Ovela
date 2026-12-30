@@ -4,6 +4,7 @@ Ovela is an independent, lightweight, multi-platform monochrome glass design sys
 
 ## Repository Structure
 
+- [`DESIGN.md`](DESIGN.md) — Canonical monochrome glass, motion, typography, and interaction directive across all platforms.
 - [`tokens/`](tokens/) — Platform-neutral design tokens (`color.json`, `design.json`) shared across all targets.
 - [`android/`](android/) — Jetpack Compose UI library (`:ovela-ui`, `minSdk 31`) and interactive phone/tablet showcase app (`:showcase`).
   - `OvelaTheme` & `OvelaTokens` (monochrome white-on-glass palette, 5-step spacing, typography, spring motion)

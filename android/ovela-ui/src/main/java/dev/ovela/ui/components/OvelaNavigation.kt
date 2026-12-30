@@ -81,7 +81,7 @@ fun OvelaTopBar(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (navigationIcon != null) {
                         navigationIcon()
-                        Spacer(modifier = Modifier.size(10.dp))
+                        Spacer(modifier = Modifier.size(OvelaTheme.spacing.sm))
                     }
                     Text(
                         text = title,
@@ -97,7 +97,7 @@ fun OvelaTopBar(
                         text = subtitle,
                         color = OvelaTheme.colors.textMuted,
                         style = OvelaTheme.typography.caption,
-                        maxLines = 2,
+                        maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                 }
@@ -115,7 +115,7 @@ fun OvelaTopBar(
             ) {
                 if (navigationIcon != null) {
                     navigationIcon()
-                    Spacer(modifier = Modifier.size(12.dp))
+                    Spacer(modifier = Modifier.size(OvelaTheme.spacing.sm))
                 }
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
@@ -194,7 +194,7 @@ fun OvelaBottomBar(
                 .border(OvelaTheme.glass.borderWidth, colors.borderSubtle, barShape)
         ) {
             val barOverlay = remember {
-                Color.White.copy(alpha = 0.05f).compositeOver(Color.Black.copy(alpha = 0.56f))
+                Color.White.copy(alpha = 0.09f).compositeOver(Color(0xFF121212).copy(alpha = 0.50f))
             }
             OvelaGlassBackground(
                 source = backdropSource,
@@ -207,7 +207,7 @@ fun OvelaBottomBar(
                     .fillMaxWidth()
                     .padding(bottom = bottomExtend)
                     .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
-                    .height(64.dp),
+                    .height(if (isLandscape) 62.dp else 64.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 items.forEach { item ->

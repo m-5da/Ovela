@@ -165,7 +165,7 @@ fun OvelaTextField(
                 Spacer(modifier = Modifier.width(8.dp))
                 trailingContent()
             } else if (showClearButton && value.isNotEmpty() && enabled && !readOnly) {
-                Spacer(modifier = Modifier.width(6.dp))
+                Spacer(modifier = Modifier.width(OvelaTheme.spacing.sm))
                 Box(
                     modifier = Modifier
                         .size(24.dp)

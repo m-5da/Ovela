@@ -67,10 +67,11 @@ body {
 
 .ovela-display {
   margin: 0;
-  font-size: 28px;
-  line-height: 34px;
+  font-size: 34px;
+  line-height: 40px;
   font-weight: 800;
-  letter-spacing: -0.4px;
+  letter-spacing: -0.6px;
+  text-wrap: balance;
   color: var(--ovela-text-primary);
 }
 
@@ -80,6 +81,7 @@ body {
   line-height: 26px;
   font-weight: 800;
   letter-spacing: -0.2px;
+  text-wrap: balance;
   color: var(--ovela-text-primary);
 }
 
@@ -88,6 +90,7 @@ body {
   font-size: 18px;
   line-height: 24px;
   font-weight: 600;
+  text-wrap: balance;
   color: var(--ovela-text-primary);
 }
 
@@ -104,6 +107,7 @@ body {
   font-size: 14px;
   line-height: 20px;
   font-weight: 400;
+  text-wrap: pretty;
   color: var(--ovela-text-secondary);
 }
 
@@ -111,12 +115,14 @@ body {
   font-size: 13px;
   line-height: 18px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .ovela-caption {
   margin: 0;
   font-size: 12px;
   line-height: 17px;
+  text-wrap: pretty;
   color: var(--ovela-text-muted);
 }
 
@@ -138,7 +144,7 @@ body {
 
 .ovela-rail {
   flex: 0 0 auto;
-  padding: var(--ovela-space-md) var(--ovela-space-lg);
+  padding: var(--ovela-space-md);
   transition: opacity 220ms var(--ovela-ease-standard), filter 220ms var(--ovela-ease-standard),
     transform 220ms var(--ovela-ease-standard);
 }
@@ -148,6 +154,18 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: var(--ovela-space-sm);
+}
+
+.ovela-topbar > div:first-child {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.ovela-topbar .ovela-display,
+.ovela-topbar .ovela-caption {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .ovela-topbar-actions {
@@ -215,6 +233,11 @@ body {
     gap: var(--ovela-space-md);
   }
 
+  .ovela-topbar > div:first-child {
+    width: 100%;
+    flex: 0 0 auto;
+  }
+
   .ovela-content {
     margin: 0;
     max-width: none;
@@ -227,6 +250,7 @@ body {
 .ovela-card {
   background: var(--ovela-glass-card);
   border: var(--ovela-border-width) solid var(--ovela-border-card);
+  box-shadow: var(--ovela-rim-highlight);
   border-radius: var(--ovela-radius-md);
   padding: var(--ovela-space-md);
   display: flex;
@@ -260,6 +284,7 @@ body {
 .ovela-collapsible-card {
   background: var(--ovela-glass-card);
   border: var(--ovela-border-width) solid var(--ovela-border-card);
+  box-shadow: var(--ovela-rim-highlight);
   border-radius: var(--ovela-radius-md);
   overflow: hidden;
 }
@@ -430,7 +455,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: var(--ovela-space-sm);
-  min-height: 46px;
+  min-height: 48px;
   padding: var(--ovela-space-sm) var(--ovela-space-md);
   border-radius: var(--ovela-radius-sm);
   border: var(--ovela-border-width) solid transparent;
@@ -438,13 +463,16 @@ body {
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
   transition: background var(--ovela-duration-fast) var(--ovela-ease-standard),
+    border-color var(--ovela-duration-fast) var(--ovela-ease-standard),
     opacity var(--ovela-duration-fast) var(--ovela-ease-standard),
-    transform 100ms var(--ovela-ease-standard);
+    transform var(--ovela-duration-instant) var(--ovela-ease-standard);
 }
 
 .ovela-btn:active:not(:disabled) {
-  transform: scale(0.985);
+  transform: scale(0.97);
 }
 
 .ovela-btn:disabled {
@@ -485,8 +513,8 @@ body {
 }
 
 .ovela-icon-btn {
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   padding: 0;
   line-height: 0;
   border-radius: var(--ovela-radius-sm);
@@ -497,8 +525,16 @@ body {
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
   flex-shrink: 0;
-  transition: background var(--ovela-duration-fast) var(--ovela-ease-standard);
+  transition: background var(--ovela-duration-fast) var(--ovela-ease-standard),
+    border-color var(--ovela-duration-fast) var(--ovela-ease-standard),
+    transform var(--ovela-duration-instant) var(--ovela-ease-standard);
+}
+
+.ovela-icon-btn:active:not(:disabled) {
+  transform: scale(0.96);
 }
 
 .ovela-icon-btn svg {
@@ -542,7 +578,7 @@ body {
   align-items: center;
   gap: var(--ovela-space-sm);
   min-height: 48px;
-  padding: 0 12px;
+  padding: 0 var(--ovela-space-md);
   border-radius: var(--ovela-radius-sm);
   background: var(--ovela-glass-input);
   border: var(--ovela-border-width) solid var(--ovela-border-regular);
@@ -575,7 +611,7 @@ body {
 }
 
 .ovela-input-box textarea {
-  padding: 12px 0;
+  padding: var(--ovela-space-sm) 0;
 }
 
 .ovela-input-box input::placeholder,
@@ -642,15 +678,18 @@ body {
   transition: background 180ms var(--ovela-ease-standard), border-color 180ms var(--ovela-ease-standard);
 }
 
+/* Monochrome CLARO Switch (GPU transform-only thumb — zero layout thrashing) */
 .ovela-switch-thumb {
   position: absolute;
-  left: 4px;
-  width: 18px;
-  height: 18px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.50);
-  transition: transform 220ms var(--ovela-ease-spring), background 180ms var(--ovela-ease-standard),
-    width 180ms var(--ovela-ease-standard), height 180ms var(--ovela-ease-standard);
+  transform: translateX(0) scale(0.82);
+  will-change: transform;
+  transition: transform 200ms var(--ovela-ease-spring),
+    background var(--ovela-duration-fast) var(--ovela-ease-standard);
 }
 
 .ovela-switch input:checked + .ovela-switch-track {
@@ -659,9 +698,7 @@ body {
 }
 
 .ovela-switch input:checked ~ .ovela-switch-thumb {
-  transform: translateX(18px);
-  width: 22px;
-  height: 22px;
+  transform: translateX(20px) scale(1);
   background: var(--ovela-text-primary);
 }
 
@@ -673,15 +710,17 @@ body {
   border-radius: var(--ovela-radius-sm);
   background: var(--ovela-glass-subtle);
   width: 100%;
+  min-height: 48px;
 }
 
 .ovela-segment {
   flex: 1 1 0;
+  min-height: 40px;
   border: 0;
   background: transparent;
   color: var(--ovela-text-muted);
   border-radius: var(--ovela-radius-xs);
-  padding: var(--ovela-space-sm);
+  padding: var(--ovela-space-sm) var(--ovela-space-md);
   font-family: inherit;
   font-size: 13px;
   font-weight: 500;
@@ -700,8 +739,8 @@ body {
 .ovela-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: var(--ovela-space-sm) 12px;
+  gap: var(--ovela-space-sm);
+  padding: var(--ovela-space-sm) var(--ovela-space-md);
   border-radius: var(--ovela-radius-xs);
   background: var(--ovela-glass-subtle);
   border: var(--ovela-border-width) solid var(--ovela-border-card);
@@ -710,9 +749,16 @@ body {
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  transition: background var(--ovela-duration-fast) var(--ovela-ease-standard),
-    border-color var(--ovela-duration-fast) var(--ovela-ease-standard),
-    color var(--ovela-duration-fast) var(--ovela-ease-standard);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background var(--ovela-duration-instant) var(--ovela-ease-standard),
+    border-color var(--ovela-duration-instant) var(--ovela-ease-standard),
+    color var(--ovela-duration-instant) var(--ovela-ease-standard),
+    transform var(--ovela-duration-instant) var(--ovela-ease-standard);
+}
+
+.ovela-chip:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .ovela-chip[aria-pressed="true"] {
@@ -754,18 +800,20 @@ body {
 .ovela-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 0;
-  height: 0;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background: #ffffff;
   margin-top: -4px;
-  transition: width 160ms var(--ovela-ease-standard), height 160ms var(--ovela-ease-standard);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: transform 160ms var(--ovela-ease-standard), opacity 140ms var(--ovela-ease-standard);
 }
 
 .ovela-slider:hover::-webkit-slider-thumb,
 .ovela-slider:active::-webkit-slider-thumb {
-  width: 16px;
-  height: 16px;
+  opacity: 1;
+  transform: scale(1);
 }
 
 /* Firefox range slider parity */
@@ -792,18 +840,20 @@ body {
 }
 
 .ovela-slider::-moz-range-thumb {
-  width: 0;
-  height: 0;
+  width: 16px;
+  height: 16px;
   border: 0;
   border-radius: 50%;
   background: #ffffff;
-  transition: width 160ms var(--ovela-ease-standard), height 160ms var(--ovela-ease-standard);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: transform 160ms var(--ovela-ease-standard), opacity 140ms var(--ovela-ease-standard);
 }
 
 .ovela-slider:hover::-moz-range-thumb,
 .ovela-slider:active::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
+  opacity: 1;
+  transform: scale(1);
 }
 
 /* Progress Bar (3px rounded white) */
@@ -840,16 +890,17 @@ body {
   pointer-events: auto;
   width: 100%;
   max-width: 520px;
-  height: 64px;
+  height: 62px;
   display: flex;
   align-items: center;
   border-top-left-radius: 28px;
   border-top-right-radius: 28px;
-  background: rgba(16, 16, 20, 0.68);
-  backdrop-filter: blur(28px) saturate(1.2);
-  -webkit-backdrop-filter: blur(28px) saturate(1.2);
+  background: rgba(18, 18, 22, 0.45);
+  backdrop-filter: blur(28px) saturate(1.35);
+  -webkit-backdrop-filter: blur(28px) saturate(1.35);
   border: var(--ovela-border-width) solid var(--ovela-border-subtle);
   border-bottom: 0;
+  box-shadow: var(--ovela-rim-strong), 0 -8px 28px rgba(0, 0, 0, 0.25);
 }
 
 @media (max-width: 560px) {
@@ -873,16 +924,34 @@ body {
   flex: 1 1 0;
   height: 100%;
   border: 0;
+  border-radius: 20px;
   background: transparent;
   color: var(--ovela-text-inactive);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
+  gap: var(--ovela-space-xs);
   cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
   font-family: inherit;
-  transition: color var(--ovela-duration-fast) var(--ovela-ease-standard);
+  transition:
+    color var(--ovela-duration-fast) var(--ovela-ease-standard),
+    transform var(--ovela-duration-instant) var(--ovela-ease-standard);
+}
+
+.ovela-nav-btn:hover {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.ovela-nav-btn:active {
+  transform: scale(0.96);
+}
+
+.ovela-nav-btn:focus-visible {
+  outline: 1.5px solid var(--ovela-border-focused);
+  outline-offset: -4px;
 }
 
 .ovela-nav-btn[aria-current="page"] {
@@ -922,8 +991,9 @@ body {
   -webkit-backdrop-filter: blur(36px) saturate(1.15);
   border: var(--ovela-border-width) solid var(--ovela-border-subtle);
   border-bottom: 0;
+  box-shadow: var(--ovela-rim-strong), 0 -16px 40px rgba(0, 0, 0, 0.45);
   transform: translateY(100%);
-  transition: transform 320ms var(--ovela-ease-spring);
+  transition: transform 280ms var(--ovela-ease-spring);
   will-change: transform;
 }
 
@@ -982,13 +1052,14 @@ body {
   max-width: 400px;
   background: var(--ovela-elevated);
   border: var(--ovela-border-width) solid var(--ovela-border-subtle);
+  box-shadow: var(--ovela-rim-strong), 0 20px 50px rgba(0, 0, 0, 0.55);
   border-radius: var(--ovela-radius-lg);
   padding: var(--ovela-space-lg);
   display: flex;
   flex-direction: column;
   gap: var(--ovela-space-sm);
-  transform: scale(0.95);
-  transition: transform 220ms var(--ovela-ease-spring);
+  transform: scale(0.96);
+  transition: transform var(--ovela-duration-dismiss) var(--ovela-ease-spring);
 }
 
 .ovela-dialog-overlay[data-open="true"] .ovela-dialog {
@@ -1046,7 +1117,7 @@ body {
   align-items: center;
   gap: var(--ovela-space-sm);
   max-width: min(460px, 100%);
-  padding: 10px var(--ovela-space-md);
+  padding: var(--ovela-space-sm) var(--ovela-space-md);
   border-radius: var(--ovela-radius-sm);
   background: rgba(20, 20, 24, 0.78);
   backdrop-filter: blur(28px) saturate(1.15);
@@ -1057,13 +1128,14 @@ body {
   font-size: 13px;
   font-weight: 600;
   opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 180ms var(--ovela-ease-standard), transform 220ms var(--ovela-ease-spring);
+  transform: translateY(8px) scale(0.96);
+  transition: opacity var(--ovela-duration-dismiss) var(--ovela-ease-standard),
+    transform var(--ovela-duration-dismiss) var(--ovela-ease-spring);
 }
 
 .ovela-toast[data-visible="true"] {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
 
@@ -1097,6 +1169,10 @@ body {
   align-items: start;
   gap: var(--ovela-space-md);
   width: 100%;
+}
+
+.ovela-grid:has(> .ovela-stat) {
+  align-items: stretch;
 }
 
 .ovela-grid--align-start {
@@ -1138,6 +1214,7 @@ body {
 .ovela-stat {
   background: var(--ovela-glass-card);
   border: var(--ovela-border-width) solid var(--ovela-border-card);
+  box-shadow: var(--ovela-rim-highlight);
   border-radius: var(--ovela-radius-md);
   padding: var(--ovela-space-md);
   display: flex;
@@ -1152,6 +1229,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: var(--ovela-space-xs);
+  min-height: 24px;
 }
 
 .ovela-stat-label {
@@ -1164,7 +1242,7 @@ body {
 .ovela-stat-value {
   display: flex;
   align-items: baseline;
-  gap: 5px;
+  gap: var(--ovela-space-xs);
   font-size: 24px;
   line-height: 28px;
   font-weight: 800;
@@ -1190,7 +1268,7 @@ body {
   color: var(--ovela-text-secondary);
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ovela-space-xs);
   min-height: 20px;
 }
 
@@ -1209,7 +1287,7 @@ body {
   width: 100%;
   min-width: 0;
   min-height: 48px;
-  padding: 0 36px 0 12px;
+  padding: 0 var(--ovela-space-xl) 0 var(--ovela-space-md);
   border-radius: var(--ovela-radius-sm);
   background: var(--ovela-glass-input);
   border: var(--ovela-border-width) solid var(--ovela-border-regular);
@@ -1279,7 +1357,7 @@ body {
 .ovela-select-trigger {
   width: 100%;
   min-height: 48px;
-  padding: 0 12px;
+  padding: 0 var(--ovela-space-md);
   border-radius: var(--ovela-radius-sm);
   background: var(--ovela-glass-input);
   border: var(--ovela-border-width) solid var(--ovela-border-regular);
@@ -1330,7 +1408,7 @@ body {
 
 .ovela-select-menu {
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + var(--ovela-space-xs));
   left: 0;
   right: 0;
   z-index: 35;
@@ -1340,29 +1418,32 @@ body {
   backdrop-filter: blur(28px) saturate(1.15);
   -webkit-backdrop-filter: blur(28px) saturate(1.15);
   border: var(--ovela-border-width) solid var(--ovela-border-regular);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+  box-shadow: var(--ovela-rim-strong), 0 14px 36px rgba(0, 0, 0, 0.48);
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ovela-space-xs);
   opacity: 0;
-  transform: translateY(-4px);
+  transform-origin: top center;
+  transform: translateY(-4px) scale(0.97);
   pointer-events: none;
-  transition: opacity 150ms var(--ovela-ease-standard), transform 180ms var(--ovela-ease-spring);
+  transition: opacity var(--ovela-duration-menu) var(--ovela-ease-standard),
+    transform var(--ovela-duration-menu) var(--ovela-ease-spring);
 }
 
 .ovela-select-wrap[data-open="true"] .ovela-select-menu {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
   pointer-events: auto;
 }
 
 .ovela-select-option {
   width: 100%;
+  min-height: 40px;
   border: 0;
   background: transparent;
   color: var(--ovela-text-secondary);
   border-radius: var(--ovela-radius-xs);
-  padding: 10px 12px;
+  padding: var(--ovela-space-sm) var(--ovela-space-md);
   font-family: inherit;
   font-size: 13.5px;
   line-height: 18px;
@@ -1405,7 +1486,6 @@ body {
 .ovela-icon-btn:focus-visible,
 .ovela-chip:focus-visible,
 .ovela-segment:focus-visible,
-.ovela-nav-btn:focus-visible,
 .ovela-rail-nav-btn:focus-visible,
 .ovela-collapsible-header:focus-visible,
 .ovela-input-action:focus-visible {
@@ -1523,7 +1603,7 @@ body {
   justify-content: space-between;
   gap: var(--ovela-space-sm);
   width: 100%;
-  padding: 10px 12px;
+  padding: var(--ovela-space-sm) var(--ovela-space-md);
   border-radius: var(--ovela-radius-sm);
   background: rgba(0, 0, 0, 0.36);
   border: var(--ovela-border-width) solid var(--ovela-border-card);
@@ -1602,8 +1682,8 @@ body {
 .ovela-badge {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 2px 7px;
+  gap: var(--ovela-space-xs);
+  padding: 2px var(--ovela-space-sm);
   border-radius: 6px;
   background: var(--ovela-glass-regular);
   border: var(--ovela-border-width) solid var(--ovela-border-card);
@@ -1653,7 +1733,7 @@ body {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--ovela-space-sm);
 }
 
 .ovela-list-item-actions {
@@ -1675,10 +1755,11 @@ body {
 
 .ovela-rail-nav-btn {
   width: 100%;
+  min-height: 44px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
+  gap: var(--ovela-space-sm);
+  padding: var(--ovela-space-sm) var(--ovela-space-md);
   border-radius: var(--ovela-radius-sm);
   border: 0;
   background: transparent;
@@ -1688,8 +1769,15 @@ body {
   font-weight: 500;
   text-align: left;
   cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
   transition: background var(--ovela-duration-fast) var(--ovela-ease-standard),
-    color var(--ovela-duration-fast) var(--ovela-ease-standard);
+    color var(--ovela-duration-fast) var(--ovela-ease-standard),
+    transform var(--ovela-duration-instant) var(--ovela-ease-standard);
+}
+
+.ovela-rail-nav-btn:active {
+  transform: scale(0.98);
 }
 
 .ovela-rail-nav-btn:hover {
@@ -1809,7 +1897,7 @@ body {
   flex-wrap: wrap;
   gap: var(--ovela-space-sm) var(--ovela-space-md);
   width: 100%;
-  padding: 10px 12px;
+  padding: var(--ovela-space-sm) var(--ovela-space-md);
   border-radius: var(--ovela-radius-sm);
   background: var(--ovela-glass-subtle);
   border: var(--ovela-border-width) solid var(--ovela-border-card);
@@ -1847,7 +1935,7 @@ body {
   width: 100%;
   max-width: 180px;
   aspect-ratio: 1 / 1;
-  padding: 12px;
+  padding: var(--ovela-space-md);
   border-radius: var(--ovela-radius-md);
   background: #ffffff;
   color: #0e0e10;
@@ -1900,4 +1988,16 @@ body {
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--ovela-space-sm);
+}
+
+/* Reduced Motion (Emil Kowalski & Accessibility) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

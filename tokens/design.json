@@ -9,10 +9,10 @@
     "scrimAlpha": 0.32
   },
   "shape": {
-    "xsDp": 8,
+    "xsDp": 9,
     "smDp": 12,
     "mdDp": 16,
-    "lgDp": 22,
+    "lgDp": 24,
     "sheetDp": 28,
     "pillDp": 999
   },
@@ -26,13 +26,13 @@
   "motion": {
     "expandSpring": { "dampingRatio": 0.72, "stiffness": 400.0 },
     "sheetSpring": { "dampingRatio": 0.85, "stiffness": 420.0 },
-    "dismissMs": 220,
-    "backdropCrossfadeMs": 800,
-    "fastFadeMs": 140
+    "dismissMs": 180,
+    "backdropCrossfadeMs": 700,
+    "fastFadeMs": 120
   },
   "typography": {
-    "displaySp": 28,
-    "headlineSp": 22,
+    "displaySp": 34,
+    "headlineSp": 20,
     "titleSp": 18,
     "subtitleSp": 15,
     "bodySp": 14,

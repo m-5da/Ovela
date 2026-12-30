@@ -102,7 +102,7 @@ fun OvelaListItem(
                     modifier = Modifier.size(18.dp)
                 )
             }
-            Spacer(modifier = Modifier.width(12.dp))
+            Spacer(modifier = Modifier.width(OvelaTheme.spacing.sm))
         }
 
         Column(modifier = Modifier.weight(1f)) {
@@ -126,7 +126,7 @@ fun OvelaListItem(
         }
 
         if (trailing != null) {
-            Spacer(modifier = Modifier.width(12.dp))
+            Spacer(modifier = Modifier.width(OvelaTheme.spacing.sm))
             trailing()
         }
     }
