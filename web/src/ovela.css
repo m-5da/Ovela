@@ -380,6 +380,13 @@ body {
   border: var(--ovela-border-width) solid var(--ovela-border-card);
 }
 
+/* Balanced 12px spacing on all sides around thumbnail inside boxed list items */
+.ovela-list-item:has(> .ovela-thumb) {
+  border-radius: var(--ovela-radius-sm);
+  padding: 12px;
+  gap: 12px;
+}
+
 .ovela-list-item--clickable {
   cursor: pointer;
   transition: background var(--ovela-duration-fast) var(--ovela-ease-standard);
