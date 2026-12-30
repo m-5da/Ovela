@@ -15,17 +15,14 @@ export function showOvelaToast(text, tone = "info", durationMs = 2400) {
   if (!toast) {
     toast = document.createElement("div");
     toast.className = "ovela-toast";
+    const dot = document.createElement("span");
+    dot.className = "ovela-status-dot";
+    const label = document.createElement("span");
+    toast.append(dot, label);
     host.appendChild(toast);
   }
 
-  const dotColor = {
-    info: "var(--ovela-text-primary)",
-    success: "var(--ovela-success)",
-    warning: "var(--ovela-warning)",
-    danger: "var(--ovela-danger)"
-  }[tone] || "var(--ovela-text-primary)";
-
-  toast.innerHTML = `<span class="ovela-status-dot" style="background:${dotColor}"></span><span></span>`;
+  toast.dataset.tone = tone;
   toast.lastElementChild.textContent = text;
   requestAnimationFrame(() => {
     toast.dataset.visible = "true";
@@ -154,7 +151,139 @@ function bindSheetDrag(overlay) {
   handle.addEventListener("pointercancel", finish);
 }
 
+function enhanceSelect(wrap) {
+  if (wrap.dataset.enhanced === "true") return;
+  const select = wrap.querySelector("select");
+  if (!select) return;
+  wrap.dataset.enhanced = "true";
+  wrap.dataset.open = "false";
+
+  const trigger = document.createElement("button");
+  trigger.type = "button";
+  trigger.className = "ovela-select-trigger";
+  trigger.setAttribute("aria-haspopup", "listbox");
+  trigger.setAttribute("aria-expanded", "false");
+
+  const triggerText = document.createElement("span");
+  triggerText.className = "ovela-select-trigger-text";
+
+  const chevron = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  chevron.setAttribute("viewBox", "0 0 24 24");
+  chevron.setAttribute("fill", "none");
+  chevron.setAttribute("stroke", "currentColor");
+  chevron.setAttribute("stroke-width", "2");
+  chevron.setAttribute("stroke-linecap", "round");
+  chevron.setAttribute("stroke-linejoin", "round");
+  chevron.setAttribute("class", "ovela-select-trigger-chevron");
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", "M6 9l6 6 6-6");
+  chevron.appendChild(path);
+
+  trigger.append(triggerText, chevron);
+
+  const menu = document.createElement("div");
+  menu.className = "ovela-select-menu";
+  menu.setAttribute("role", "listbox");
+
+  const syncOptions = () => {
+    menu.textContent = "";
+    const selectedOpt = select.options[select.selectedIndex];
+    triggerText.textContent = selectedOpt ? selectedOpt.textContent : "";
+
+    Array.from(select.options).forEach((opt, idx) => {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.className = "ovela-select-option";
+      item.setAttribute("role", "option");
+      const isSelected = idx === select.selectedIndex;
+      item.setAttribute("aria-selected", isSelected ? "true" : "false");
+
+      const label = document.createElement("span");
+      label.textContent = opt.textContent;
+
+      const check = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      check.setAttribute("viewBox", "0 0 24 24");
+      check.setAttribute("fill", "none");
+      check.setAttribute("stroke", "currentColor");
+      check.setAttribute("stroke-width", "2.4");
+      check.setAttribute("stroke-linecap", "round");
+      check.setAttribute("stroke-linejoin", "round");
+      check.setAttribute("class", "ovela-select-check");
+      const checkPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      checkPath.setAttribute("d", "M20 6L9 17l-5-5");
+      check.appendChild(checkPath);
+
+      item.append(label, check);
+      item.addEventListener("click", () => {
+        select.selectedIndex = idx;
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+        syncOptions();
+        setOpen(false);
+        trigger.focus();
+      });
+      menu.appendChild(item);
+    });
+  };
+
+  const setOpen = (open) => {
+    if (open) {
+      document.querySelectorAll('.ovela-select-wrap[data-open="true"]').forEach((other) => {
+        if (other !== wrap) {
+          other.dataset.open = "false";
+          other.querySelector(".ovela-select-trigger")?.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+    wrap.dataset.open = open ? "true" : "false";
+    trigger.setAttribute("aria-expanded", open ? "true" : "false");
+  };
+
+  trigger.addEventListener("click", () => {
+    setOpen(wrap.dataset.open !== "true");
+  });
+
+  trigger.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setOpen(true);
+      menu.querySelector('[aria-selected="true"]')?.focus();
+    }
+  });
+
+  menu.addEventListener("keydown", (e) => {
+    const items = Array.from(menu.querySelectorAll(".ovela-select-option"));
+    const cur = items.indexOf(document.activeElement);
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      items[(cur + 1) % items.length]?.focus();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      items[(cur - 1 + items.length) % items.length]?.focus();
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      setOpen(false);
+      trigger.focus();
+    }
+  });
+
+  select.addEventListener("change", syncOptions);
+  wrap.append(trigger, menu);
+  syncOptions();
+}
+
 export function initOvela(root = document) {
+  // Custom glass select menus
+  root.querySelectorAll(".ovela-select-wrap").forEach(enhanceSelect);
+
+  document.addEventListener("click", (e) => {
+    document.querySelectorAll('.ovela-select-wrap[data-open="true"]').forEach((wrap) => {
+      if (!wrap.contains(e.target)) {
+        wrap.dataset.open = "false";
+        wrap.querySelector(".ovela-select-trigger")?.setAttribute("aria-expanded", "false");
+      }
+    });
+  });
+
   // Collapsible cards
   root.querySelectorAll(".ovela-collapsible-card").forEach((card) => {
     const btn = card.querySelector(".ovela-collapsible-header");
@@ -194,9 +323,78 @@ export function initOvela(root = document) {
     });
   });
 
-  // Escape closes active dialog / sheet
+  // Dropzones (click + drag & drop -> dispatches CustomEvent("ovela:files", { detail: { files } }))
+  root.querySelectorAll(".ovela-dropzone").forEach((zone) => {
+    const fileInput = zone.querySelector('input[type="file"]');
+    const emitFiles = (fileList) => {
+      if (!fileList || fileList.length === 0) return;
+      zone.dispatchEvent(new CustomEvent("ovela:files", {
+        bubbles: true,
+        detail: { files: Array.from(fileList) }
+      }));
+    };
+
+    zone.addEventListener("click", (e) => {
+      if (fileInput && e.target !== fileInput) fileInput.click();
+    });
+    if (fileInput) {
+      fileInput.addEventListener("change", () => emitFiles(fileInput.files));
+    }
+
+    let dragDepth = 0;
+    zone.addEventListener("dragenter", (e) => {
+      e.preventDefault();
+      dragDepth++;
+      zone.dataset.dragover = "true";
+    });
+    zone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+    });
+    zone.addEventListener("dragleave", () => {
+      dragDepth = Math.max(0, dragDepth - 1);
+      if (dragDepth === 0) zone.dataset.dragover = "false";
+    });
+    zone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dragDepth = 0;
+      zone.dataset.dragover = "false";
+      emitFiles(e.dataTransfer?.files);
+    });
+  });
+
+  // Secret / password visibility toggles ([data-toggle-secret="inputId"])
+  root.querySelectorAll("[data-toggle-secret]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = document.getElementById(btn.dataset.toggleSecret);
+      if (!target) return;
+      const showing = target.type === "text";
+      target.type = showing ? "password" : "text";
+      btn.setAttribute("aria-pressed", showing ? "false" : "true");
+    });
+  });
+
+  // Copy buttons ([data-copy-target="elementId"])
+  root.querySelectorAll("[data-copy-target]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const target = document.getElementById(btn.dataset.copyTarget);
+      if (!target) return;
+      const text = "value" in target ? target.value : target.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+        showOvelaToast("Copied to clipboard", "success");
+      } catch {
+        showOvelaToast("Copy failed", "warning");
+      }
+    });
+  });
+
+  // Escape closes active dialog / sheet / select
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
+    document.querySelectorAll('.ovela-select-wrap[data-open="true"]').forEach((wrap) => {
+      wrap.dataset.open = "false";
+      wrap.querySelector(".ovela-select-trigger")?.setAttribute("aria-expanded", "false");
+    });
     document.querySelectorAll('.ovela-dialog-overlay[data-open="true"]').forEach(closeOvelaDialog);
     document.querySelectorAll('.ovela-sheet-overlay[data-open="true"]').forEach(closeOvelaSheet);
   });
