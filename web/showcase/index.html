@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ovela Web Showcase</title>
+  <link rel="stylesheet" href="../src/tokens.css" />
+  <link rel="stylesheet" href="../src/ovela.css" />
+  <style>
+    .tab-panel { display: none; }
+    .tab-panel.is-active { display: flex; flex-direction: column; gap: var(--ovela-space-md); }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: var(--ovela-space-sm); }
+    .typo-stack { display: flex; flex-direction: column; gap: var(--ovela-space-md); }
+    .search-row { display: flex; gap: var(--ovela-space-sm); align-items: center; }
+    .search-row .ovela-field { flex: 1; }
+  </style>
+</head>
+<body>
+  <div class="ovela-root">
+    <!-- Screen-locked Glass Backdrop -->
+    <div class="ovela-backdrop" id="backdrop">
+      <div class="ovela-backdrop-scrim"></div>
+    </div>
+
+    <div class="ovela-page">
+      <!-- Left Rail (Desktop/Landscape) / Top Header (Mobile/Portrait) -->
+      <header class="ovela-rail">
+        <div class="ovela-topbar">
+          <div>
+            <h1 class="ovela-display" id="pageTitle">Ovela</h1>
+            <p class="ovela-caption" id="pageSubtitle">Monochrome Glass UI · Web</p>
+          </div>
+          <div class="ovela-topbar-actions">
+            <button class="ovela-icon-btn ovela-icon-btn--circle" id="sparkleBtn" title="Toast Demo" aria-label="Show toast notification">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l2.1 5.9L20 12l-5.9 2.1L12 20l-2.1-5.9L4 12l5.9-2.1L12 4z"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Content Pane with Top-Edge Fade -->
+      <main class="ovela-scroll-pane" id="scrollPane">
+        <div class="ovela-content">
+
+          <!-- TAB 1: THEME & BACKDROP -->
+          <section class="tab-panel is-active" data-tab="theme">
+            <div class="ovela-card">
+              <div class="ovela-section-header">Backdrop Source (Image / Gradient / Solid Color)</div>
+              <div class="ovela-btn-row" id="backdropChips">
+                <button class="ovela-chip" data-preset="art" aria-pressed="true">Pre-Blur Art</button>
+                <button class="ovela-chip" data-preset="midnight" aria-pressed="false">Midnight</button>
+                <button class="ovela-chip" data-preset="sunset" aria-pressed="false">Sunset</button>
+                <button class="ovela-chip" data-preset="indigo" aria-pressed="false">Indigo</button>
+                <button class="ovela-chip" data-preset="teal" aria-pressed="false">Teal</button>
+                <button class="ovela-chip" data-preset="burgundy" aria-pressed="false">Burgundy</button>
+                <button class="ovela-chip" data-preset="black" aria-pressed="false">Black</button>
+              </div>
+              <label class="ovela-list-item ovela-list-item--glass ovela-list-item--clickable">
+                <div class="ovela-list-item-body">
+                  <span class="ovela-subtitle">Solid Color Ambient Glow</span>
+                  <span class="ovela-caption">Subtle radial depth on solid color backdrops</span>
+                </div>
+                <span class="ovela-switch">
+                  <input type="checkbox" id="ambientGlowToggle" checked />
+                  <span class="ovela-switch-track"></span>
+                  <span class="ovela-switch-thumb"></span>
+                </span>
+              </label>
+            </div>
+
+            <div class="ovela-collapsible-card" data-expanded="true">
+              <button class="ovela-collapsible-header" type="button">
+                <span class="ovela-collapsible-title-group">
+                  <span class="ovela-title">Collapsible Glass Card</span>
+                  <span class="ovela-status ovela-status--active" id="cardStatusBadge">
+                    <span class="ovela-status-dot"></span>
+                    <span id="cardStatusLabel">85%</span>
+                  </span>
+                </span>
+                <span class="ovela-chevron" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                </span>
+              </button>
+              <div class="ovela-collapsible-body">
+                <div class="ovela-collapsible-inner">
+                  <div class="ovela-collapsible-content">
+                    <label class="ovela-list-item ovela-list-item--glass ovela-list-item--clickable">
+                      <div class="ovela-list-item-body">
+                        <span class="ovela-subtitle">Enable Module</span>
+                      </div>
+                      <span class="ovela-switch">
+                        <input type="checkbox" id="moduleToggle" checked />
+                        <span class="ovela-switch-track"></span>
+                        <span class="ovela-switch-thumb"></span>
+                      </span>
+                    </label>
+                    <div class="ovela-segmented" role="tablist" id="modeSegment">
+                      <button class="ovela-segment" role="tab" aria-selected="true">Standard</button>
+                      <button class="ovela-segment" role="tab" aria-selected="false">Custom</button>
+                      <button class="ovela-segment" role="tab" aria-selected="false">Direct</button>
+                    </div>
+                    <div>
+                      <div class="row-between">
+                        <span class="ovela-caption">Intensity (hover/drag to expand 2px → 8px)</span>
+                        <span class="ovela-label" id="intensityValue">85%</span>
+                      </div>
+                      <input type="range" class="ovela-slider" id="intensitySlider" min="0" max="100" value="85" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ovela-card">
+              <div class="ovela-section-header">Typography Scale (5-Step Spacing: 4 / 8 / 16 / 24 / 32px)</div>
+              <div class="typo-stack">
+                <p class="ovela-display">Display 28px</p>
+                <p class="ovela-headline">Headline 20px</p>
+                <p class="ovela-title">Title 18px</p>
+                <p class="ovela-subtitle">Subtitle 15px</p>
+                <p class="ovela-body">Body 14px — Crisp monochrome readability on glass</p>
+                <p class="ovela-caption">Caption 12px — Secondary metadata and descriptions</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 2: FORMS & CONTROLS -->
+          <section class="tab-panel" data-tab="forms">
+            <div class="ovela-card">
+              <div class="ovela-section-header">Text Fields (AutoEQ Style)</div>
+              <div class="search-row">
+                <div class="ovela-field">
+                  <div class="ovela-input-box">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:.6;flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                    <input id="searchInput" type="text" placeholder="Search presets or models..." />
+                    <button class="ovela-input-clear" id="searchClear" type="button" aria-label="Clear search" hidden>
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <button class="ovela-icon-btn" id="folderTileBtn" title="Browse local files" aria-label="Browse local files">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+
+              <div class="ovela-field">
+                <label class="ovela-field-label" for="nameInput">Display Name</label>
+                <div class="ovela-input-box">
+                  <input id="nameInput" type="text" value="Ovela Workspace" />
+                </div>
+                <span class="ovela-field-helper">Shared across Android, Gio desktop, and Web.</span>
+              </div>
+
+              <div class="ovela-field ovela-field--error" id="errorFieldWrap">
+                <label class="ovela-field-label" for="errorInput">Validation Error State</label>
+                <div class="ovela-input-box">
+                  <input id="errorInput" type="text" value="invalid@" aria-invalid="true" aria-describedby="errorHelper" />
+                </div>
+                <span class="ovela-field-helper" id="errorHelper">Please enter a valid domain.</span>
+              </div>
+
+              <div class="ovela-field">
+                <label class="ovela-field-label" for="noteInput">Multiline Note</label>
+                <div class="ovela-input-box">
+                  <textarea id="noteInput" rows="3" placeholder="Write multi-line text here..."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="ovela-card">
+              <div class="ovela-section-header">Buttons</div>
+              <div class="ovela-btn-row">
+                <button class="ovela-btn ovela-btn--primary" data-toast="Primary tapped|success">✓ Primary</button>
+                <button class="ovela-btn ovela-btn--tonal" data-toast="Tonal glass tapped|info">Tonal Glass</button>
+                <button class="ovela-btn ovela-btn--secondary" data-toast="Secondary tapped|info">Secondary</button>
+                <button class="ovela-btn ovela-btn--ghost" data-toast="Ghost tapped|info">Ghost</button>
+                <button class="ovela-btn ovela-btn--danger" data-toast="Danger action|danger">Delete</button>
+              </div>
+            </div>
+
+            <div class="ovela-card">
+              <div class="ovela-section-header">Slider & Progress</div>
+              <div class="row-between">
+                <span class="ovela-caption">Tactile Slider (2px → 8px)</span>
+                <span class="ovela-label" id="formSliderLabel">65%</span>
+              </div>
+              <input type="range" class="ovela-slider" id="formSlider" min="0" max="100" value="65" />
+              <div class="ovela-progress" id="formProgressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65">
+                <div class="ovela-progress-fill" id="formProgress" style="width: 65%"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 3: OVERLAYS & SHEETS -->
+          <section class="tab-panel" data-tab="overlays">
+            <div class="ovela-card">
+              <div class="ovela-section-header">Bottom Sheet Gallery</div>
+              <button class="ovela-btn ovela-btn--tonal ovela-btn--full" data-open-sheet="sheetSearch">1. Search & Select Sheet</button>
+              <button class="ovela-btn ovela-btn--secondary ovela-btn--full" data-open-sheet="sheetForm">2. Form & Editor Sheet</button>
+              <button class="ovela-btn ovela-btn--secondary ovela-btn--full" data-open-sheet="sheetActions">3. Quick Action Menu Sheet</button>
+            </div>
+
+            <div class="ovela-card">
+              <div class="ovela-section-header">Dialogs & Toasts</div>
+              <button class="ovela-btn ovela-btn--secondary ovela-btn--full" id="openDialogBtn">Open OvelaDialog (#1C1C1E)</button>
+              <div class="ovela-btn-row">
+                <button class="ovela-btn ovela-btn--secondary" style="flex:1" data-toast="Synced design tokens|info">Info</button>
+                <button class="ovela-btn ovela-btn--secondary" style="flex:1" data-toast="Applied successfully|success">Active</button>
+                <button class="ovela-btn ovela-btn--secondary" style="flex:1" data-toast="Standby mode active|warning">Warn</button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+
+    <!-- Docked Glass Bottom Bar -->
+    <div class="ovela-bottom-bar-wrap">
+      <nav class="ovela-bottom-bar" aria-label="Primary">
+        <button class="ovela-nav-btn" data-nav="theme" aria-current="page">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
+          <span class="ovela-micro">Theme</span>
+        </button>
+        <button class="ovela-nav-btn" data-nav="forms">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="14" y2="17"/></svg>
+          <span class="ovela-micro">Forms</span>
+        </button>
+        <button class="ovela-nav-btn" data-nav="overlays">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <span class="ovela-micro">Overlays</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Sheet 1: Search & Select -->
+  <div class="ovela-sheet-overlay" id="sheetSearch" data-open="false">
+    <div class="ovela-sheet" role="dialog" aria-modal="true" aria-label="Search and Select">
+      <div class="ovela-sheet-handle-zone"><div class="ovela-sheet-handle"></div></div>
+      <div class="ovela-sheet-body">
+        <h2 class="ovela-headline">Search & Select</h2>
+        <div class="ovela-input-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:.6;flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input id="sheetFilterInput" type="text" placeholder="Filter items inside sheet..." />
+        </div>
+        <div id="sheetFilterList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sheet 2: Form & Editor -->
+  <div class="ovela-sheet-overlay" id="sheetForm" data-open="false">
+    <div class="ovela-sheet" role="dialog" aria-modal="true" aria-label="Edit Collection">
+      <div class="ovela-sheet-handle-zone"><div class="ovela-sheet-handle"></div></div>
+      <div class="ovela-sheet-body">
+        <h2 class="ovela-headline">Edit Collection</h2>
+        <div class="ovela-field">
+          <label class="ovela-field-label">Collection Name</label>
+          <div class="ovela-input-box"><input id="editorName" type="text" value="Favorites" /></div>
+        </div>
+        <div class="ovela-segmented" role="tablist">
+          <button class="ovela-segment" aria-selected="true">Private</button>
+          <button class="ovela-segment" aria-selected="false">Shared</button>
+          <button class="ovela-segment" aria-selected="false">Public</button>
+        </div>
+        <div class="ovela-btn-row">
+          <button class="ovela-btn ovela-btn--danger" style="flex:1" id="sheetDeleteBtn">Delete</button>
+          <button class="ovela-btn ovela-btn--primary" style="flex:1" id="sheetSaveBtn">✓ Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sheet 3: Quick Actions -->
+  <div class="ovela-sheet-overlay" id="sheetActions" data-open="false">
+    <div class="ovela-sheet" role="dialog" aria-modal="true" aria-label="Quick Actions">
+      <div class="ovela-sheet-handle-zone"><div class="ovela-sheet-handle"></div></div>
+      <div class="ovela-sheet-body">
+        <h2 class="ovela-headline">Quick Actions</h2>
+        <button class="ovela-list-item ovela-list-item--glass ovela-list-item--clickable" data-action="Rename selected|info">
+          <span class="ovela-list-item-icon">✎</span>
+          <div class="ovela-list-item-body">
+            <span class="ovela-subtitle">Rename Item</span>
+            <span class="ovela-caption">Change display title and metadata</span>
+          </div>
+        </button>
+        <button class="ovela-list-item ovela-list-item--glass ovela-list-item--clickable" data-action="Removed item|danger">
+          <span class="ovela-list-item-icon" style="color:var(--ovela-danger)">✕</span>
+          <div class="ovela-list-item-body">
+            <span class="ovela-subtitle" style="color:var(--ovela-danger)">Remove Permanently</span>
+            <span class="ovela-caption">This action cannot be undone</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dialog -->
+  <div class="ovela-dialog-overlay" id="demoDialog" data-open="false">
+    <div class="ovela-dialog" role="dialog" aria-modal="true" aria-labelledby="demoDialogTitle">
+      <h2 class="ovela-title" id="demoDialogTitle">Remove Folder?</h2>
+      <p class="ovela-body">Matches CLARO's restrained #1C1C1E dialog with hairline border and crisp right-aligned text actions.</p>
+      <div class="ovela-dialog-actions">
+        <button class="ovela-dialog-action ovela-dialog-action--muted" id="dialogCancel">Cancel</button>
+        <button class="ovela-dialog-action ovela-dialog-action--danger" id="dialogDelete">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      initOvela,
+      setOvelaBackdrop,
+      openOvelaSheet,
+      closeOvelaSheet,
+      openOvelaDialog,
+      closeOvelaDialog,
+      showOvelaToast
+    } from "../src/ovela.js";
+
+    initOvela();
+
+    const backdrop = document.getElementById("backdrop");
+    const ambientGlowToggle = document.getElementById("ambientGlowToggle");
+    let currentPreset = "art";
+
+    // Procedural data URL for Pre-Blur Art preset
+    function createSampleArtUrl() {
+      const c = document.createElement("canvas");
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#0c1020";
+      ctx.fillRect(0, 0, 256, 256);
+      const blobs = [
+        [64, 64, 160, "#3b4cca"],
+        [205, 90, 150, "#c23b72"],
+        [128, 218, 150, "#0f766e"]
+      ];
+      for (const [x, y, r, color] of blobs) {
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, color);
+        g.addColorStop(1, "transparent");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 256, 256);
+      }
+      return c.toDataURL("image/png");
+    }
+    const sampleArtUrl = createSampleArtUrl();
+
+    function applyPreset(preset) {
+      currentPreset = preset;
+      const glow = ambientGlowToggle.checked;
+      const map = {
+        art: { type: "image", url: sampleArtUrl },
+        midnight: { type: "gradient", colors: ["#172554", "#1e1b4b", "#0f172a"], angle: 135 },
+        sunset: { type: "gradient", colors: ["#7c2d12", "#701a3e", "#18181b"], angle: 150 },
+        indigo: { type: "solid", color: "#283593", ambientGlow: glow },
+        teal: { type: "solid", color: "#0f4c5c", ambientGlow: glow },
+        burgundy: { type: "solid", color: "#6a1b4d", ambientGlow: glow },
+        black: { type: "none" }
+      };
+      setOvelaBackdrop(backdrop, map[preset] || map.art);
+    }
+
+    applyPreset("art");
+
+    document.getElementById("backdropChips").addEventListener("click", (e) => {
+      const btn = e.target.closest(".ovela-chip");
+      if (!btn) return;
+      document.querySelectorAll("#backdropChips .ovela-chip").forEach((c) => {
+        c.setAttribute("aria-pressed", c === btn ? "true" : "false");
+      });
+      applyPreset(btn.dataset.preset);
+    });
+
+    ambientGlowToggle.addEventListener("change", () => applyPreset(currentPreset));
+
+    // Tabs
+    const tabMeta = {
+      theme: ["Ovela", "Monochrome Glass UI · Web"],
+      forms: ["Forms", "AutoEQ-style inputs & controls"],
+      overlays: ["Overlays", "Sheets, Dialogs & Toasts"]
+    };
+    document.querySelectorAll(".ovela-nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.nav;
+        document.querySelectorAll(".ovela-nav-btn").forEach((b) => {
+          if (b === btn) b.setAttribute("aria-current", "page");
+          else b.removeAttribute("aria-current");
+        });
+        document.querySelectorAll(".tab-panel").forEach((p) => {
+          p.classList.toggle("is-active", p.dataset.tab === id);
+        });
+        const [title, sub] = tabMeta[id];
+        document.getElementById("pageTitle").textContent = title;
+        document.getElementById("pageSubtitle").textContent = sub;
+        document.getElementById("scrollPane").scrollTop = 0;
+      });
+    });
+
+    // Segmented controls
+    document.querySelectorAll(".ovela-segmented").forEach((group) => {
+      group.addEventListener("click", (e) => {
+        const seg = e.target.closest(".ovela-segment");
+        if (!seg) return;
+        group.querySelectorAll(".ovela-segment").forEach((s) => {
+          s.setAttribute("aria-selected", s === seg ? "true" : "false");
+        });
+      });
+    });
+
+    // Sliders + Collapsible status badge
+    const intensitySlider = document.getElementById("intensitySlider");
+    const intensityValue = document.getElementById("intensityValue");
+    const cardStatusBadge = document.getElementById("cardStatusBadge");
+    const cardStatusLabel = document.getElementById("cardStatusLabel");
+    const moduleToggle = document.getElementById("moduleToggle");
+    function syncModuleStatus() {
+      const enabled = moduleToggle.checked;
+      cardStatusBadge.className = `ovela-status ${enabled ? "ovela-status--active" : "ovela-status--standby"}`;
+      cardStatusLabel.textContent = enabled ? `${intensitySlider.value}%` : "";
+    }
+    intensitySlider.addEventListener("input", () => {
+      intensityValue.textContent = `${intensitySlider.value}%`;
+      syncModuleStatus();
+    });
+    moduleToggle.addEventListener("change", syncModuleStatus);
+
+    const formSlider = document.getElementById("formSlider");
+    formSlider.addEventListener("input", () => {
+      document.getElementById("formSliderLabel").textContent = `${formSlider.value}%`;
+      document.getElementById("formProgress").style.width = `${formSlider.value}%`;
+      document.getElementById("formProgressBar").setAttribute("aria-valuenow", formSlider.value);
+    });
+
+    // Search input clear + error validation
+    const searchInput = document.getElementById("searchInput");
+    const searchClear = document.getElementById("searchClear");
+    searchInput.addEventListener("input", () => {
+      searchClear.hidden = searchInput.value.length === 0;
+    });
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      searchClear.hidden = true;
+      searchInput.focus();
+    });
+
+    const errorInput = document.getElementById("errorInput");
+    errorInput.addEventListener("input", () => {
+      const valid = errorInput.value.includes(".");
+      errorInput.setAttribute("aria-invalid", valid ? "false" : "true");
+      document.getElementById("errorFieldWrap").classList.toggle("ovela-field--error", !valid);
+      document.getElementById("errorHelper").textContent = valid ? "Valid!" : "Please enter a valid domain.";
+    });
+
+    // Toast triggers
+    document.getElementById("sparkleBtn").addEventListener("click", () => {
+      showOvelaToast("Ovela Web v0.1 ready", "info");
+    });
+    document.getElementById("folderTileBtn").addEventListener("click", () => {
+      showOvelaToast("Local file picker tapped", "info");
+    });
+    document.querySelectorAll("[data-toast]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const [msg, tone] = el.dataset.toast.split("|");
+        showOvelaToast(msg, tone);
+      });
+    });
+
+    // Sheets
+    document.querySelectorAll("[data-open-sheet]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openOvelaSheet(document.getElementById(btn.dataset.openSheet));
+      });
+    });
+
+    const demoModels = [
+      "Sony WH-1000XM5", "Sennheiser HD 600", "Apple AirPods Pro 2",
+      "Moondrop Blessing 3", "Audio-Technica ATH-M50x", "Focal Clear Mg"
+    ];
+    const sheetFilterInput = document.getElementById("sheetFilterInput");
+    const sheetFilterList = document.getElementById("sheetFilterList");
+    function renderSheetList(q = "") {
+      const filtered = demoModels.filter((m) => m.toLowerCase().includes(q.toLowerCase()));
+      sheetFilterList.innerHTML = "";
+      for (const item of filtered) {
+        const b = document.createElement("button");
+        b.className = "ovela-list-item ovela-list-item--glass ovela-list-item--clickable";
+        b.innerHTML = `<div class="ovela-list-item-body"><span class="ovela-subtitle">${item}</span><span class="ovela-caption">Tap to select or drag handle down</span></div>`;
+        b.addEventListener("click", () => {
+          showOvelaToast(`Selected: ${item}`, "success");
+          closeOvelaSheet(document.getElementById("sheetSearch"));
+        });
+        sheetFilterList.appendChild(b);
+      }
+    }
+    renderSheetList();
+    sheetFilterInput.addEventListener("input", () => renderSheetList(sheetFilterInput.value));
+
+    document.getElementById("sheetDeleteBtn").addEventListener("click", () => {
+      showOvelaToast(`Deleted '${document.getElementById("editorName").value}'`, "danger");
+      closeOvelaSheet(document.getElementById("sheetForm"));
+    });
+    document.getElementById("sheetSaveBtn").addEventListener("click", () => {
+      showOvelaToast(`Saved '${document.getElementById("editorName").value}'`, "success");
+      closeOvelaSheet(document.getElementById("sheetForm"));
+    });
+    document.querySelectorAll("#sheetActions [data-action]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const [msg, tone] = btn.dataset.action.split("|");
+        showOvelaToast(msg, tone);
+        closeOvelaSheet(document.getElementById("sheetActions"));
+      });
+    });
+
+    // Dialog
+    const demoDialog = document.getElementById("demoDialog");
+    document.getElementById("openDialogBtn").addEventListener("click", () => openOvelaDialog(demoDialog));
+    document.getElementById("dialogCancel").addEventListener("click", () => closeOvelaDialog(demoDialog));
+    document.getElementById("dialogDelete").addEventListener("click", () => {
+      closeOvelaDialog(demoDialog);
+      showOvelaToast("Deleted item", "danger");
+    });
+  </script>
+</body>
+</html>

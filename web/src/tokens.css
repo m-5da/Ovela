@@ -1,0 +1,71 @@
+/* Ovela Design Tokens — Parity with ../tokens/color.json & ../tokens/design.json */
+
+:root {
+  /* Surface */
+  --ovela-base: #000000;
+  --ovela-elevated: #1c1c1e;
+  --ovela-floating: #141418;
+  --ovela-scrim: rgba(0, 0, 0, 0.36);
+  --ovela-backdrop-overlay: rgba(0, 0, 0, 0.60);
+
+  /* Monochrome White-on-Glass Scale */
+  --ovela-glass-card: rgba(255, 255, 255, 0.05);
+  --ovela-glass-subtle: rgba(255, 255, 255, 0.06);
+  --ovela-glass-regular: rgba(255, 255, 255, 0.08);
+  --ovela-glass-input: rgba(255, 255, 255, 0.09);
+  --ovela-glass-elevated: rgba(255, 255, 255, 0.12);
+  --ovela-glass-strong: rgba(255, 255, 255, 0.22);
+
+  /* Tracks */
+  --ovela-track-active: rgba(255, 255, 255, 0.40);
+  --ovela-track-inactive: rgba(255, 255, 255, 0.15);
+
+  /* Borders (1px for cross-browser Firefox/Chrome crisp hairlines) */
+  --ovela-border-width: 1px;
+  --ovela-border-card: rgba(255, 255, 255, 0.09);
+  --ovela-border-subtle: rgba(255, 255, 255, 0.11);
+  --ovela-border-regular: rgba(255, 255, 255, 0.15);
+  --ovela-border-strong: rgba(255, 255, 255, 0.24);
+  --ovela-border-focused: rgba(255, 255, 255, 0.36);
+
+  /* Text */
+  --ovela-text-primary: #ffffff;
+  --ovela-text-secondary: rgba(255, 255, 255, 0.72);
+  --ovela-text-muted: rgba(255, 255, 255, 0.55);
+  --ovela-text-inactive: rgba(255, 255, 255, 0.45);
+  --ovela-text-placeholder: rgba(255, 255, 255, 0.42);
+  --ovela-text-disabled: rgba(255, 255, 255, 0.30);
+
+  /* Accent & Semantic */
+  --ovela-accent: #ffffff;
+  --ovela-on-accent: #0e0e10;
+  --ovela-success: #4ade80;
+  --ovela-standby: #fb923c;
+  --ovela-warning: #fbbf24;
+  --ovela-danger: #ff6b6b;
+
+  /* 5-Step Spacing Scale (4 / 8 / 16 / 24 / 32) */
+  --ovela-space-xs: 4px;
+  --ovela-space-sm: 8px;
+  --ovela-space-md: 16px;
+  --ovela-space-lg: 24px;
+  --ovela-space-xl: 32px;
+
+  /* Shapes */
+  --ovela-radius-xs: 9px;
+  --ovela-radius-sm: 12px;
+  --ovela-radius-md: 16px;
+  --ovela-radius-lg: 24px;
+  --ovela-radius-sheet: 28px;
+  --ovela-radius-pill: 9999px;
+
+  /* Motion */
+  --ovela-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ovela-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ovela-duration-fast: 140ms;
+  --ovela-duration-dismiss: 220ms;
+  --ovela-duration-backdrop: 800ms;
+
+  /* Typography */
+  --ovela-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+}

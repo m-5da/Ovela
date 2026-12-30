@@ -1,0 +1,1 @@
+# Ovela consumer ProGuard rules

@@ -1,0 +1,42 @@
+{
+  "glass": {
+    "backdropBlurDp": 40,
+    "storedBlurRadiusPx": 32,
+    "preBlurCacheMaxBytes": 25165824,
+    "borderWidthDp": 0.5,
+    "focusedBorderWidthDp": 1.0,
+    "sheetOverlayAlpha": 0.60,
+    "scrimAlpha": 0.32
+  },
+  "shape": {
+    "xsDp": 8,
+    "smDp": 12,
+    "mdDp": 16,
+    "lgDp": 22,
+    "sheetDp": 28,
+    "pillDp": 999
+  },
+  "spacing": {
+    "xsDp": 4,
+    "smDp": 8,
+    "mdDp": 16,
+    "lgDp": 24,
+    "xlDp": 32
+  },
+  "motion": {
+    "expandSpring": { "dampingRatio": 0.72, "stiffness": 400.0 },
+    "sheetSpring": { "dampingRatio": 0.85, "stiffness": 420.0 },
+    "dismissMs": 220,
+    "backdropCrossfadeMs": 800,
+    "fastFadeMs": 140
+  },
+  "typography": {
+    "displaySp": 28,
+    "headlineSp": 22,
+    "titleSp": 18,
+    "subtitleSp": 15,
+    "bodySp": 14,
+    "captionSp": 12,
+    "microSp": 11
+  }
+}

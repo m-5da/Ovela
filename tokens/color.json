@@ -1,0 +1,43 @@
+{
+  "surface": {
+    "base": "#000000",
+    "elevated": "#1C1C1E",
+    "floating": "#141418",
+    "scrim": "rgba(0, 0, 0, 0.32)",
+    "backdropOverlay": "rgba(0, 0, 0, 0.60)"
+  },
+  "glass": {
+    "card": "rgba(255, 255, 255, 0.05)",
+    "subtle": "rgba(255, 255, 255, 0.06)",
+    "regular": "rgba(255, 255, 255, 0.08)",
+    "input": "rgba(255, 255, 255, 0.09)",
+    "elevated": "rgba(255, 255, 255, 0.12)",
+    "selected": "rgba(255, 255, 255, 0.22)",
+    "trackActive": "rgba(255, 255, 255, 0.40)",
+    "trackInactive": "rgba(255, 255, 255, 0.15)",
+    "borderCard": "rgba(255, 255, 255, 0.10)",
+    "borderSubtle": "rgba(255, 255, 255, 0.12)",
+    "borderRegular": "rgba(255, 255, 255, 0.16)",
+    "borderStrong": "rgba(255, 255, 255, 0.25)",
+    "borderFocused": "rgba(255, 255, 255, 0.34)"
+  },
+  "text": {
+    "primary": "#FFFFFF",
+    "secondary": "rgba(255, 255, 255, 0.72)",
+    "muted": "rgba(255, 255, 255, 0.55)",
+    "inactive": "rgba(255, 255, 255, 0.45)",
+    "placeholder": "rgba(255, 255, 255, 0.42)",
+    "disabled": "rgba(255, 255, 255, 0.30)"
+  },
+  "accent": {
+    "default": "#FFFFFF",
+    "onAccent": "#0E0E10"
+  },
+  "semantic": {
+    "active": "#4ADE80",
+    "standby": "#FB923C",
+    "warning": "#FBBF24",
+    "danger": "#FF6B6B",
+    "info": "#FFFFFF"
+  }
+}
