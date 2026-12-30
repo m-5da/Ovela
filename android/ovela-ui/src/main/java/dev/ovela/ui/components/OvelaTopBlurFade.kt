@@ -9,6 +9,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -21,6 +22,8 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -42,6 +45,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import dev.ovela.ui.theme.OvelaTheme
 import kotlin.math.roundToInt
 
 /**
@@ -289,6 +293,7 @@ fun OvelaScrollPage(
     enableLandscapeRail: Boolean = true,
     maxContentWidth: Dp = 880.dp,
     topBlurFadeHeight: Dp = 56.dp,
+    railContent: (@Composable ColumnScope.() -> Unit)? = null,
     header: @Composable () -> Unit,
     content: @Composable BoxScope.(inlineHeader: (@Composable () -> Unit)?) -> Unit
 ) {
@@ -304,13 +309,22 @@ fun OvelaScrollPage(
                 .fillMaxSize()
                 .windowInsetsPadding(WindowInsets.statusBars.only(WindowInsetsSides.Top))
         ) {
-            Box(
+            Column(
                 modifier = Modifier
-                    .width(230.dp)
+                    .width(248.dp)
                     .fillMaxHeight()
-                    .padding(top = 8.dp, start = 4.dp)
+                    .verticalScroll(rememberScrollState())
+                    .padding(top = OvelaTheme.spacing.sm, bottom = 112.dp)
             ) {
                 header()
+                if (railContent != null) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = OvelaTheme.spacing.lg),
+                        content = railContent
+                    )
+                }
             }
             Box(
                 modifier = Modifier

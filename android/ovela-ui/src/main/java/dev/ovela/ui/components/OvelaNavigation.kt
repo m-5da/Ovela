@@ -1,11 +1,14 @@
 package dev.ovela.ui.components
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -18,6 +21,7 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
@@ -26,6 +30,8 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -38,8 +44,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import dev.ovela.ui.backdrop.LocalOvelaBackdropSource
@@ -55,13 +64,85 @@ data class OvelaNavItem(
     val icon: ImageVector
 )
 
+@Immutable
+data class OvelaRailItem(
+    val id: String,
+    val label: String
+)
+
+/**
+ * CLARO-style landscape left-rail sub-section navigation.
+ * Switches sub-sections inside the active top-level view (never duplicates [OvelaBottomBar]).
+ */
+@Composable
+fun OvelaRailNav(
+    items: List<OvelaRailItem>,
+    selectedId: String,
+    onSelect: (OvelaRailItem) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val colors = OvelaTheme.colors
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .selectableGroup(),
+        verticalArrangement = Arrangement.spacedBy(OvelaTheme.spacing.xs)
+    ) {
+        items.forEach { item ->
+            val selected = item.id == selectedId
+            val interactionSource = remember(item.id) { MutableInteractionSource() }
+            val isPressed by interactionSource.collectIsPressedAsState()
+            val pressScale by animateFloatAsState(
+                targetValue = if (isPressed) 0.98f else 1f,
+                animationSpec = spring(dampingRatio = 0.85f, stiffness = 600f),
+                label = "ovela_rail_nav_press_scale"
+            )
+            val bg by animateColorAsState(
+                targetValue = if (selected) colors.glassStrong else Color.Transparent,
+                animationSpec = tween(durationMillis = OvelaTheme.motion.fastFadeMs),
+                label = "ovela_rail_nav_bg"
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 44.dp)
+                    .graphicsLayer {
+                        scaleX = pressScale
+                        scaleY = pressScale
+                    }
+                    .clip(OvelaTheme.shapes.sm)
+                    .background(bg)
+                    .selectable(
+                        selected = selected,
+                        interactionSource = interactionSource,
+                        indication = null,
+                        role = Role.Tab,
+                        onClick = { onSelect(item) }
+                    )
+                    .padding(horizontal = OvelaTheme.spacing.md, vertical = OvelaTheme.spacing.sm),
+                contentAlignment = Alignment.CenterStart
+            ) {
+                Text(
+                    text = item.label,
+                    color = if (selected) colors.textPrimary else colors.textMuted,
+                    style = OvelaTheme.typography.body.copy(
+                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+    }
+}
+
 @Composable
 fun OvelaTopBar(
     title: String,
     modifier: Modifier = Modifier,
     subtitle: String? = null,
     navigationIcon: (@Composable () -> Unit)? = null,
-    actions: @Composable RowScope.() -> Unit = {},
+    actions: (@Composable RowScope.() -> Unit)? = null,
     applyStatusBarPadding: Boolean = true
 ) {
     BoxWithConstraints(
@@ -74,10 +155,14 @@ fun OvelaTopBar(
                     Modifier
                 }
             )
-            .padding(horizontal = OvelaTheme.spacing.lg, vertical = OvelaTheme.spacing.md)
+            .padding(vertical = OvelaTheme.spacing.md)
     ) {
         if (maxWidth < 300.dp) {
-            Column(modifier = Modifier.fillMaxWidth()) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = OvelaTheme.spacing.lg)
+            ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (navigationIcon != null) {
                         navigationIcon()
@@ -101,16 +186,20 @@ fun OvelaTopBar(
                         overflow = TextOverflow.Ellipsis
                     )
                 }
-                Spacer(modifier = Modifier.height(OvelaTheme.spacing.md))
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(OvelaTheme.spacing.sm),
-                    verticalAlignment = Alignment.CenterVertically,
-                    content = actions
-                )
+                if (actions != null) {
+                    Spacer(modifier = Modifier.height(OvelaTheme.spacing.md))
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(OvelaTheme.spacing.sm),
+                        verticalAlignment = Alignment.CenterVertically,
+                        content = actions
+                    )
+                }
             }
         } else {
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = OvelaTheme.spacing.md),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 if (navigationIcon != null) {
@@ -136,11 +225,13 @@ fun OvelaTopBar(
                         )
                     }
                 }
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(OvelaTheme.spacing.sm),
-                    verticalAlignment = Alignment.CenterVertically,
-                    content = actions
-                )
+                if (actions != null) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(OvelaTheme.spacing.sm),
+                        verticalAlignment = Alignment.CenterVertically,
+                        content = actions
+                    )
+                }
             }
         }
     }
@@ -212,6 +303,13 @@ fun OvelaBottomBar(
             ) {
                 items.forEach { item ->
                     val selected = item.id == selectedId
+                    val interactionSource = remember(item.id) { MutableInteractionSource() }
+                    val isPressed by interactionSource.collectIsPressedAsState()
+                    val pressScale by animateFloatAsState(
+                        targetValue = if (isPressed) 0.96f else 1f,
+                        animationSpec = spring(dampingRatio = 0.85f, stiffness = 600f),
+                        label = "ovela_bottom_bar_press_scale"
+                    )
                     val tint by animateColorAsState(
                         targetValue = if (selected) colors.textPrimary else colors.textInactive,
                         animationSpec = tween(durationMillis = OvelaTheme.motion.fastFadeMs),
@@ -221,8 +319,12 @@ fun OvelaBottomBar(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
+                            .graphicsLayer {
+                                scaleX = pressScale
+                                scaleY = pressScale
+                            }
                             .clickable(
-                                interactionSource = remember(item.id) { MutableInteractionSource() },
+                                interactionSource = interactionSource,
                                 indication = null,
                                 onClick = { onSelect(item) }
                             ),

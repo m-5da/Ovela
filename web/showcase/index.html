@@ -129,6 +129,7 @@
                   <div class="ovela-input-box">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:.6;flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
                     <input id="searchInput" type="text" placeholder="Search presets or models..." />
+                    <span class="ovela-spinner" id="searchSpinner" hidden aria-label="Loading"></span>
                     <button class="ovela-input-clear" id="searchClear" type="button" aria-label="Clear search" hidden>
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
                     </button>
@@ -138,6 +139,17 @@
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
                 </button>
               </div>
+
+              <label class="ovela-list-item ovela-list-item--glass ovela-list-item--clickable">
+                <div class="ovela-list-item-body">
+                  <span class="ovela-subtitle">Simulate busy spinner</span>
+                </div>
+                <span class="ovela-switch">
+                  <input type="checkbox" id="busySpinnerToggle" />
+                  <span class="ovela-switch-track"></span>
+                  <span class="ovela-switch-thumb"></span>
+                </span>
+              </label>
 
               <div class="ovela-field">
                 <label class="ovela-field-label" for="nameInput">Display Name</label>
@@ -171,6 +183,9 @@
                 <button class="ovela-btn ovela-btn--secondary" data-toast="Secondary tapped|info">Secondary</button>
                 <button class="ovela-btn ovela-btn--ghost" data-toast="Ghost tapped|info">Ghost</button>
                 <button class="ovela-btn ovela-btn--danger" data-toast="Danger action|danger">Delete</button>
+                <button class="ovela-btn ovela-btn--tonal ovela-btn--loading" type="button" aria-busy="true">
+                  <span class="ovela-spinner" aria-hidden="true"></span>Loading
+                </button>
               </div>
             </div>
 
@@ -781,15 +796,21 @@
       document.getElementById("formProgressBar").setAttribute("aria-valuenow", formSlider.value);
     });
 
-    // Search input clear + error validation
+    // Search input clear + busy spinner + error validation
     const searchInput = document.getElementById("searchInput");
     const searchClear = document.getElementById("searchClear");
-    searchInput.addEventListener("input", () => {
-      searchClear.hidden = searchInput.value.length === 0;
-    });
+    const searchSpinner = document.getElementById("searchSpinner");
+    const busySpinnerToggle = document.getElementById("busySpinnerToggle");
+    function syncSearchTrailing() {
+      const busy = busySpinnerToggle.checked;
+      searchSpinner.hidden = !busy;
+      searchClear.hidden = busy || searchInput.value.length === 0;
+    }
+    searchInput.addEventListener("input", syncSearchTrailing);
+    busySpinnerToggle.addEventListener("change", syncSearchTrailing);
     searchClear.addEventListener("click", () => {
       searchInput.value = "";
-      searchClear.hidden = true;
+      syncSearchTrailing();
       searchInput.focus();
     });
 

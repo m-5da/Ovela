@@ -43,6 +43,7 @@ import androidx.compose.material.icons.rounded.ViewAgenda
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -72,6 +73,8 @@ import dev.ovela.ui.components.OvelaIconButton
 import dev.ovela.ui.components.OvelaListItem
 import dev.ovela.ui.components.OvelaNavItem
 import dev.ovela.ui.components.OvelaProgressBar
+import dev.ovela.ui.components.OvelaRailItem
+import dev.ovela.ui.components.OvelaRailNav
 import dev.ovela.ui.components.OvelaRootContainer
 import dev.ovela.ui.components.OvelaScrollPage
 import dev.ovela.ui.components.OvelaSectionHeader
@@ -211,17 +214,14 @@ private fun OvelaShowcaseApp() {
                     )
                     "forms" -> FormsAndControlsTab(
                         collapsibleHeaderEnabled = collapsibleHeaderEnabled,
-                        onToggleCollapsibleHeader = { collapsibleHeaderEnabled = it },
                         topScrollBehavior = topScrollBehavior
                     )
                     "overlays" -> SurfacesAndOverlaysTab(
                         collapsibleHeaderEnabled = collapsibleHeaderEnabled,
-                        onToggleCollapsibleHeader = { collapsibleHeaderEnabled = it },
                         topScrollBehavior = topScrollBehavior
                     )
                     "scroll" -> ScrollAndMotionTab(
                         collapsibleHeaderEnabled = collapsibleHeaderEnabled,
-                        onToggleCollapsibleHeader = { collapsibleHeaderEnabled = it },
                         topScrollBehavior = topScrollBehavior
                     )
                 }
@@ -262,23 +262,35 @@ private fun ThemeAndBackdropTab(
     var engineEnabled by remember { mutableStateOf(true) }
     var selectedMode by remember { mutableStateOf("Standard") }
     var intensity by remember { mutableFloatStateOf(0.85f) }
+    var selectedSection by remember { mutableStateOf("all") }
+    val railItems = remember {
+        listOf(
+            OvelaRailItem("all", "All"),
+            OvelaRailItem("backdrop", "Backdrop"),
+            OvelaRailItem("collapsible", "Collapsible Card"),
+            OvelaRailItem("typography", "Typography")
+        )
+    }
+    LaunchedEffect(selectedSection) {
+        scrollState.scrollTo(0)
+    }
 
     OvelaScrollPage(
         headerState = headerState,
         isContentScrolled = { scrollState.value > 0 },
         topScrollBehavior = topScrollBehavior,
+        railContent = {
+            OvelaRailNav(
+                items = railItems,
+                selectedId = selectedSection,
+                onSelect = { selectedSection = it.id }
+            )
+        },
         header = {
             OvelaTopBar(
                 title = "Ovela",
-                subtitle = if (collapsibleHeaderEnabled) "Mode: Collapsible Header" else "Mode: Top-Edge Blur Fade",
-                applyStatusBarPadding = false,
-                actions = {
-                    OvelaChip(
-                        label = if (collapsibleHeaderEnabled) "Header" else "BlurEdge",
-                        selected = collapsibleHeaderEnabled,
-                        onClick = { onToggleCollapsibleHeader(!collapsibleHeaderEnabled) }
-                    )
-                }
+                subtitle = "Monochrome Glass UI · Android",
+                applyStatusBarPadding = false
             )
         }
     ) { inlineHeader ->
@@ -296,6 +308,7 @@ private fun ThemeAndBackdropTab(
                     .padding(top = OvelaTheme.spacing.sm),
                 verticalArrangement = Arrangement.spacedBy(OvelaTheme.spacing.md)
             ) {
+            if (selectedSection == "all" || selectedSection == "backdrop") {
             OvelaCard {
                 OvelaSectionHeader(title = "Backdrop Source (Image / Gradient / Solid Color)")
                 Spacer(modifier = Modifier.height(OvelaTheme.spacing.md))
@@ -311,7 +324,7 @@ private fun ThemeAndBackdropTab(
                         )
                     }
                 }
-                Spacer(modifier = Modifier.height(OvelaTheme.spacing.lg))
+                Spacer(modifier = Modifier.height(OvelaTheme.spacing.md))
                 OvelaListItem(
                     title = "Solid Color Ambient Glow",
                     subtitle = "Subtle radial depth on solid color backdrops",
@@ -348,7 +361,9 @@ private fun ThemeAndBackdropTab(
                     }
                 )
             }
+            }
 
+            if (selectedSection == "all" || selectedSection == "collapsible") {
             OvelaCollapsibleCard(
                 title = "Collapsible Glass Card",
                 expanded = engineCardExpanded,
@@ -379,7 +394,7 @@ private fun ThemeAndBackdropTab(
                     labelProvider = { it }
                 )
 
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(OvelaTheme.spacing.sm)) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween
@@ -390,12 +405,14 @@ private fun ThemeAndBackdropTab(
                     OvelaSlider(value = intensity, onValueChange = { intensity = it })
                 }
             }
+            }
 
+            if (selectedSection == "all" || selectedSection == "typography") {
             OvelaCard {
                 OvelaSectionHeader(title = "Typography Scale")
                 Spacer(modifier = Modifier.height(OvelaTheme.spacing.md))
                 Column(verticalArrangement = Arrangement.spacedBy(OvelaTheme.spacing.md)) {
-                    Text("Display 28sp", style = OvelaTheme.typography.display)
+                    Text("Display 34sp", style = OvelaTheme.typography.display)
                     Text("Headline 20sp", style = OvelaTheme.typography.headline)
                     Text("Title 18sp", style = OvelaTheme.typography.title)
                     Text("Subtitle 15sp", style = OvelaTheme.typography.subtitle)
@@ -412,6 +429,7 @@ private fun ThemeAndBackdropTab(
                 }
             }
             }
+            }
         }
     }
 }
@@ -420,7 +438,6 @@ private fun ThemeAndBackdropTab(
 @Composable
 private fun FormsAndControlsTab(
     collapsibleHeaderEnabled: Boolean,
-    onToggleCollapsibleHeader: (Boolean) -> Unit,
     topScrollBehavior: OvelaTopScrollBehavior
 ) {
     val toast = LocalOvelaToastHost.current
@@ -440,23 +457,35 @@ private fun FormsAndControlsTab(
     var switchB by remember { mutableStateOf(false) }
     var sliderVal by remember { mutableFloatStateOf(0.65f) }
     var selectedSegment by remember { mutableStateOf("Android") }
+    var selectedSection by remember { mutableStateOf("all") }
+    val railItems = remember {
+        listOf(
+            OvelaRailItem("all", "All"),
+            OvelaRailItem("inputs", "Text Fields"),
+            OvelaRailItem("buttons", "Buttons"),
+            OvelaRailItem("controls", "Controls")
+        )
+    }
+    LaunchedEffect(selectedSection) {
+        scrollState.scrollTo(0)
+    }
 
     OvelaScrollPage(
         headerState = headerState,
         isContentScrolled = { scrollState.value > 0 },
         topScrollBehavior = topScrollBehavior,
+        railContent = {
+            OvelaRailNav(
+                items = railItems,
+                selectedId = selectedSection,
+                onSelect = { selectedSection = it.id }
+            )
+        },
         header = {
             OvelaTopBar(
                 title = "Forms",
-                subtitle = if (collapsibleHeaderEnabled) "Collapsible Header" else "Top-Edge Blur Fade",
-                applyStatusBarPadding = false,
-                actions = {
-                    OvelaChip(
-                        label = if (collapsibleHeaderEnabled) "Header" else "BlurEdge",
-                        selected = collapsibleHeaderEnabled,
-                        onClick = { onToggleCollapsibleHeader(!collapsibleHeaderEnabled) }
-                    )
-                }
+                subtitle = "AutoEQ-style inputs & controls",
+                applyStatusBarPadding = false
             )
         }
     ) { inlineHeader ->
@@ -474,6 +503,7 @@ private fun FormsAndControlsTab(
                     .padding(top = OvelaTheme.spacing.sm),
                 verticalArrangement = Arrangement.spacedBy(OvelaTheme.spacing.md)
             ) {
+            if (selectedSection == "all" || selectedSection == "inputs") {
             OvelaCard {
                 OvelaSectionHeader(title = "Text Fields (AutoEQ Style)")
                 Spacer(modifier = Modifier.height(OvelaTheme.spacing.md))
@@ -511,7 +541,6 @@ private fun FormsAndControlsTab(
                     onValueChange = { profileName = it },
                     label = "Display Name",
                     placeholder = "Enter a name",
-                    leadingIcon = Icons.Rounded.Edit,
                     supportingText = "Shared across Android, Gio desktop, and Web."
                 )
 
@@ -534,7 +563,9 @@ private fun FormsAndControlsTab(
                     maxLines = 4
                 )
             }
+            }
 
+            if (selectedSection == "all" || selectedSection == "buttons") {
             OvelaCard {
                 OvelaSectionHeader(title = "Buttons")
                 Spacer(modifier = Modifier.height(OvelaTheme.spacing.md))
@@ -575,7 +606,9 @@ private fun FormsAndControlsTab(
                     )
                 }
             }
+            }
 
+            if (selectedSection == "all" || selectedSection == "controls") {
             OvelaCard {
                 OvelaSectionHeader(title = "Segmented Control, Switches & Slider")
                 Spacer(modifier = Modifier.height(OvelaTheme.spacing.md))
@@ -600,16 +633,19 @@ private fun FormsAndControlsTab(
                     trailing = { OvelaSwitch(checked = switchB, onCheckedChange = { switchB = it }) }
                 )
                 Spacer(modifier = Modifier.height(OvelaTheme.spacing.md))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Text("Tactile Slider (2dp → 8dp)", style = OvelaTheme.typography.caption, color = OvelaTheme.colors.textMuted)
-                    Text("${(sliderVal * 100).roundToInt()}%", style = OvelaTheme.typography.label)
+                Column(verticalArrangement = Arrangement.spacedBy(OvelaTheme.spacing.sm)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text("Tactile Slider (2dp → 8dp)", style = OvelaTheme.typography.caption, color = OvelaTheme.colors.textMuted)
+                        Text("${(sliderVal * 100).roundToInt()}%", style = OvelaTheme.typography.label)
+                    }
+                    OvelaSlider(value = sliderVal, onValueChange = { sliderVal = it })
                 }
-                OvelaSlider(value = sliderVal, onValueChange = { sliderVal = it })
                 Spacer(modifier = Modifier.height(OvelaTheme.spacing.sm))
                 OvelaProgressBar(progress = sliderVal)
+            }
             }
             }
         }
@@ -626,7 +662,6 @@ private enum class DemoSheetType {
 @Composable
 private fun SurfacesAndOverlaysTab(
     collapsibleHeaderEnabled: Boolean,
-    onToggleCollapsibleHeader: (Boolean) -> Unit,
     topScrollBehavior: OvelaTopScrollBehavior
 ) {
     val toast = LocalOvelaToastHost.current
@@ -644,6 +679,18 @@ private fun SurfacesAndOverlaysTab(
     var editorPinned by remember { mutableStateOf(true) }
     var detailGain by remember { mutableFloatStateOf(0.72f) }
     var detailCardExpanded by remember { mutableStateOf(true) }
+    var selectedSection by remember { mutableStateOf("all") }
+    val railItems = remember {
+        listOf(
+            OvelaRailItem("all", "All"),
+            OvelaRailItem("sheets", "Bottom Sheets"),
+            OvelaRailItem("dialogs", "Dialogs & Toasts"),
+            OvelaRailItem("surfaces", "Surfaces")
+        )
+    }
+    LaunchedEffect(selectedSection) {
+        scrollState.scrollTo(0)
+    }
 
     val sheetItems = remember {
         listOf(
@@ -662,18 +709,18 @@ private fun SurfacesAndOverlaysTab(
         headerState = headerState,
         isContentScrolled = { scrollState.value > 0 },
         topScrollBehavior = topScrollBehavior,
+        railContent = {
+            OvelaRailNav(
+                items = railItems,
+                selectedId = selectedSection,
+                onSelect = { selectedSection = it.id }
+            )
+        },
         header = {
             OvelaTopBar(
                 title = "Overlays",
-                subtitle = if (collapsibleHeaderEnabled) "Collapsible Header" else "Inline Header",
-                applyStatusBarPadding = false,
-                actions = {
-                    OvelaChip(
-                        label = if (collapsibleHeaderEnabled) "Header" else "Inline",
-                        selected = collapsibleHeaderEnabled,
-                        onClick = { onToggleCollapsibleHeader(!collapsibleHeaderEnabled) }
-                    )
-                }
+                subtitle = "Sheets, Dialogs & Toasts",
+                applyStatusBarPadding = false
             )
         }
     ) { inlineHeader ->
@@ -691,6 +738,7 @@ private fun SurfacesAndOverlaysTab(
                     .padding(top = OvelaTheme.spacing.sm),
                 verticalArrangement = Arrangement.spacedBy(OvelaTheme.spacing.md)
             ) {
+            if (selectedSection == "all" || selectedSection == "sheets") {
             OvelaCard {
                 OvelaSectionHeader(title = "Bottom Sheet Gallery")
                 Spacer(modifier = Modifier.height(OvelaTheme.spacing.md))
@@ -698,34 +746,32 @@ private fun SurfacesAndOverlaysTab(
                     OvelaButton(
                         text = "1. Search & Select Sheet (List + Filter)",
                         variant = OvelaButtonVariant.Tonal,
-                        leadingIcon = Icons.Rounded.Search,
                         modifier = Modifier.fillMaxWidth(),
                         onClick = { activeSheet = DemoSheetType.SearchSelect }
                     )
                     OvelaButton(
                         text = "2. Form & Editor Sheet (Inputs + Segment + Save)",
                         variant = OvelaButtonVariant.Secondary,
-                        leadingIcon = Icons.Rounded.Edit,
                         modifier = Modifier.fillMaxWidth(),
                         onClick = { activeSheet = DemoSheetType.FormEditor }
                     )
                     OvelaButton(
                         text = "3. Quick Action Menu Sheet (Compact)",
                         variant = OvelaButtonVariant.Secondary,
-                        leadingIcon = Icons.Rounded.Layers,
                         modifier = Modifier.fillMaxWidth(),
                         onClick = { activeSheet = DemoSheetType.ActionMenu }
                     )
                     OvelaButton(
                         text = "4. Full-Height Controls Sheet (86% Height)",
                         variant = OvelaButtonVariant.Secondary,
-                        leadingIcon = Icons.Rounded.Tune,
                         modifier = Modifier.fillMaxWidth(),
                         onClick = { activeSheet = DemoSheetType.FullControls }
                     )
                 }
             }
+            }
 
+            if (selectedSection == "all" || selectedSection == "dialogs") {
             OvelaCard {
                 OvelaSectionHeader(title = "Dialogs & Toasts")
                 Spacer(modifier = Modifier.height(OvelaTheme.spacing.md))
@@ -760,17 +806,21 @@ private fun SurfacesAndOverlaysTab(
                     )
                 }
             }
+            }
 
+            if (selectedSection == "all" || selectedSection == "surfaces") {
             OvelaCard(tone = OvelaSurfaceTone.Card) {
                 Text("Card Surface (5% white · 10% border)", style = OvelaTheme.typography.subtitle)
+                Spacer(modifier = Modifier.height(OvelaTheme.spacing.xs))
                 Text("CLARO's default ultra-light settings card.", style = OvelaTheme.typography.caption, color = OvelaTheme.colors.textMuted)
             }
             OvelaCard(tone = OvelaSurfaceTone.Regular) {
                 Text("Regular Surface (8% white · 16% border)", style = OvelaTheme.typography.subtitle)
+                Spacer(modifier = Modifier.height(OvelaTheme.spacing.xs))
                 Text("Used for interactive inputs and secondary controls.", style = OvelaTheme.typography.caption, color = OvelaTheme.colors.textMuted)
             }
 
-            OvelaCard(contentPadding = PaddingValues(vertical = 8.dp, horizontal = 8.dp)) {
+            OvelaCard(contentPadding = PaddingValues(vertical = OvelaTheme.spacing.sm, horizontal = OvelaTheme.spacing.sm)) {
                 OvelaListItem(
                     title = "Notifications",
                     subtitle = "Floating pill toast preferences",
@@ -784,7 +834,7 @@ private fun SurfacesAndOverlaysTab(
                     },
                     onClick = { toast?.show("Notifications tapped") }
                 )
-                OvelaDivider(modifier = Modifier.padding(horizontal = 12.dp))
+                OvelaDivider(modifier = Modifier.padding(horizontal = OvelaTheme.spacing.md))
                 OvelaListItem(
                     title = "Language",
                     subtitle = "Korean · English",
@@ -813,6 +863,7 @@ private fun SurfacesAndOverlaysTab(
                         )
                     }
                 )
+            }
             }
             }
         }
@@ -889,8 +940,7 @@ private fun SurfacesAndOverlaysTab(
                         value = editorTitle,
                         onValueChange = { editorTitle = it },
                         label = "Collection Name",
-                        placeholder = "Enter a name...",
-                        leadingIcon = Icons.Rounded.Edit
+                        placeholder = "Enter a name..."
                     )
                     Column(verticalArrangement = Arrangement.spacedBy(OvelaTheme.spacing.sm)) {
                         OvelaSectionHeader(title = "Visibility")
@@ -1070,7 +1120,7 @@ private fun SurfacesAndOverlaysTab(
                     emphasized = false,
                     onClick = { showDialog = false }
                 )
-                Spacer(modifier = Modifier.width(6.dp))
+                Spacer(modifier = Modifier.width(OvelaTheme.spacing.sm))
                 OvelaDialogAction(
                     text = "Delete",
                     color = OvelaTheme.colors.danger,
@@ -1087,7 +1137,6 @@ private fun SurfacesAndOverlaysTab(
 @Composable
 private fun ScrollAndMotionTab(
     collapsibleHeaderEnabled: Boolean,
-    onToggleCollapsibleHeader: (Boolean) -> Unit,
     topScrollBehavior: OvelaTopScrollBehavior
 ) {
     val headerState = rememberOvelaCollapsibleHeaderState()
@@ -1118,24 +1167,43 @@ private fun ScrollAndMotionTab(
         )
     }
 
+    var selectedSection by remember { mutableStateOf("all") }
+    val railItems = remember {
+        listOf(
+            OvelaRailItem("all", "All"),
+            OvelaRailItem("korean", "Korean"),
+            OvelaRailItem("english", "English")
+        )
+    }
+    val filteredEntries = remember(sampleEntries, selectedSection) {
+        when (selectedSection) {
+            "korean" -> sampleEntries.filter { it.first() >= '\uAC00' }
+            "english" -> sampleEntries.filter { it.first() < '\uAC00' }
+            else -> sampleEntries
+        }
+    }
+    LaunchedEffect(selectedSection) {
+        listState.scrollToItem(0)
+    }
+
     OvelaScrollPage(
         headerState = headerState,
         isContentScrolled = {
             listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 0
         },
         topScrollBehavior = topScrollBehavior,
+        railContent = {
+            OvelaRailNav(
+                items = railItems,
+                selectedId = selectedSection,
+                onSelect = { selectedSection = it.id }
+            )
+        },
         header = {
             OvelaTopBar(
                 title = "Scroll",
-                subtitle = if (collapsibleHeaderEnabled) "Collapsible Header · FastScroll" else "Top-Edge Blur Fade · FastScroll",
-                applyStatusBarPadding = false,
-                actions = {
-                    OvelaChip(
-                        label = if (collapsibleHeaderEnabled) "Header" else "BlurEdge",
-                        selected = collapsibleHeaderEnabled,
-                        onClick = { onToggleCollapsibleHeader(!collapsibleHeaderEnabled) }
-                    )
-                }
+                subtitle = "FastScroll & top-edge motion",
+                applyStatusBarPadding = false
             )
         }
     ) { inlineHeader ->
@@ -1143,7 +1211,7 @@ private fun ScrollAndMotionTab(
             state = listState,
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
-                top = if (inlineHeader == null) 8.dp else 0.dp,
+                top = if (inlineHeader == null) OvelaTheme.spacing.sm else 0.dp,
                 bottom = 112.dp
             )
         ) {
@@ -1151,11 +1219,11 @@ private fun ScrollAndMotionTab(
                 item(key = "inline_header") {
                     Column(modifier = Modifier.fillMaxWidth()) {
                         inlineHeader()
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(OvelaTheme.spacing.sm))
                     }
                 }
             }
-            items(sampleEntries) { label ->
+            items(filteredEntries) { label ->
                 OvelaCard(
                     tone = OvelaSurfaceTone.Card,
                     contentPadding = PaddingValues(
@@ -1186,9 +1254,9 @@ private fun ScrollAndMotionTab(
 
         OvelaFastScrollOverlay(
             listState = listState,
-            itemCount = sampleEntries.size,
+            itemCount = filteredEntries.size,
             sectionLabelProvider = { idx ->
-                OvelaFastScrollHelper.sectionLabelFor(sampleEntries[idx])
+                filteredEntries.getOrNull(idx)?.let { OvelaFastScrollHelper.sectionLabelFor(it) } ?: ""
             },
             bottomPadding = 112.dp
         )

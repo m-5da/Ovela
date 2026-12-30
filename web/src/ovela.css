@@ -512,6 +512,39 @@ body {
   border-color: rgba(255, 107, 107, 0.32);
 }
 
+@keyframes ovela-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ovela-spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  border-top-color: currentColor;
+  flex-shrink: 0;
+  display: inline-block;
+  animation: ovela-spin 0.72s linear infinite;
+}
+
+.ovela-spinner--sm {
+  width: 14px;
+  height: 14px;
+}
+
+.ovela-btn--primary .ovela-spinner {
+  border-color: rgba(14, 14, 16, 0.22);
+  border-top-color: var(--ovela-on-accent);
+}
+
+.ovela-btn--loading,
+.ovela-btn[aria-busy="true"] {
+  cursor: progress;
+  pointer-events: none;
+}
+
 .ovela-icon-btn {
   width: 48px;
   height: 48px;
@@ -1999,5 +2032,9 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .ovela-spinner {
+    animation-duration: 1.8s !important;
   }
 }

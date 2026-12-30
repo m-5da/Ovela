@@ -2,7 +2,10 @@ package dev.ovela.ui.components
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -37,6 +40,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -100,6 +104,13 @@ fun <T> OvelaSegmentedControl(
     ) {
         options.forEach { option ->
             val isSelected = option == selected
+            val interactionSource = remember(option) { MutableInteractionSource() }
+            val isPressed by interactionSource.collectIsPressedAsState()
+            val pressScale by animateFloatAsState(
+                targetValue = if (isPressed) 0.97f else 1f,
+                animationSpec = spring(dampingRatio = 0.85f, stiffness = 600f),
+                label = "ovela_segment_press_scale"
+            )
             val bg by animateColorAsState(
                 targetValue = if (isSelected) colors.glassStrong else Color.Transparent,
                 animationSpec = tween(durationMillis = OvelaTheme.motion.fastFadeMs),
@@ -108,9 +119,17 @@ fun <T> OvelaSegmentedControl(
             Box(
                 modifier = Modifier
                     .weight(1f)
+                    .graphicsLayer {
+                        scaleX = pressScale
+                        scaleY = pressScale
+                    }
                     .clip(OvelaTheme.shapes.xs)
                     .background(bg)
-                    .clickable { onSelect(option) }
+                    .clickable(
+                        interactionSource = interactionSource,
+                        indication = LocalIndication.current,
+                        onClick = { onSelect(option) }
+                    )
                     .heightIn(min = 40.dp)
                     .padding(horizontal = OvelaTheme.spacing.md, vertical = OvelaTheme.spacing.sm),
                 contentAlignment = Alignment.Center
@@ -153,14 +172,30 @@ fun OvelaChip(
         label = "ovela_chip_border"
     )
     val fg = if (selected) colors.textPrimary else colors.textMuted
+    val interactionSource = remember { MutableInteractionSource() }
+    val isPressed by interactionSource.collectIsPressedAsState()
+    val pressScale by animateFloatAsState(
+        targetValue = if (isPressed && enabled) 0.97f else 1f,
+        animationSpec = spring(dampingRatio = 0.85f, stiffness = 600f),
+        label = "ovela_chip_press_scale"
+    )
 
     Row(
         modifier = modifier
+            .graphicsLayer {
+                scaleX = pressScale
+                scaleY = pressScale
+            }
             .alpha(if (enabled) 1f else 0.42f)
             .clip(OvelaTheme.shapes.xs)
             .background(bg)
             .border(OvelaTheme.glass.borderWidth, border, OvelaTheme.shapes.xs)
-            .clickable(enabled = enabled, onClick = onClick)
+            .clickable(
+                interactionSource = interactionSource,
+                indication = LocalIndication.current,
+                enabled = enabled,
+                onClick = onClick
+            )
             .padding(horizontal = OvelaTheme.spacing.md, vertical = OvelaTheme.spacing.sm),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center
