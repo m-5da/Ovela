@@ -13,13 +13,12 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ErrorOutline
@@ -99,17 +98,18 @@ fun OvelaToastHost(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .windowInsetsPadding(WindowInsets.statusBars.only(WindowInsetsSides.Top))
-            .padding(top = 12.dp, start = 20.dp, end = 20.dp),
-        contentAlignment = Alignment.TopCenter
+            .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
+            .padding(bottom = 80.dp, start = 20.dp, end = 20.dp),
+        contentAlignment = Alignment.BottomCenter
     ) {
         AnimatedVisibility(
             visible = toast != null,
-            enter = fadeIn() + slideInVertically { -it / 2 },
-            exit = fadeOut() + slideOutVertically { -it / 2 }
+            enter = fadeIn() + slideInVertically { it / 2 },
+            exit = fadeOut() + slideOutVertically { it / 2 }
         ) {
             if (toast != null) {
                 val colors = OvelaTheme.colors
+                val shape = OvelaTheme.shapes.sm
                 val (icon, tint) = when (toast.tone) {
                     OvelaToastTone.Info -> Icons.Rounded.Info to colors.info
                     OvelaToastTone.Success -> Icons.Rounded.CheckCircle to colors.success
@@ -118,9 +118,9 @@ fun OvelaToastHost(
                 }
                 Row(
                     modifier = Modifier
-                        .clip(CircleShape)
-                        .background(colors.elevated.copy(alpha = 0.92f))
-                        .border(OvelaTheme.glass.borderWidth, colors.borderRegular, CircleShape)
+                        .clip(shape)
+                        .background(colors.floating.copy(alpha = 0.84f))
+                        .border(OvelaTheme.glass.borderWidth, colors.borderRegular, shape)
                         .padding(horizontal = 16.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
