@@ -1697,3 +1697,172 @@ body {
     display: none;
   }
 }
+
+
+/* ==================== General-Purpose Layout & Media Primitives ==================== */
+
+/* Vertical Stack (.ovela-stack) — aligned with 5-step spacing tokens */
+.ovela-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ovela-space-md);
+  width: 100%;
+}
+
+.ovela-stack--xs { gap: var(--ovela-space-xs); }
+.ovela-stack--sm { gap: var(--ovela-space-sm); }
+.ovela-stack--md { gap: var(--ovela-space-md); }
+.ovela-stack--lg { gap: var(--ovela-space-lg); }
+
+/* Internal Scroll Container (.ovela-scroll-box) */
+.ovela-scroll-box {
+  width: 100%;
+  max-height: 280px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+.ovela-scroll-box--sm { max-height: 200px; }
+.ovela-scroll-box--lg { max-height: 360px; }
+
+.ovela-scroll-box--bordered {
+  padding: var(--ovela-space-sm);
+  border-radius: var(--ovela-radius-sm);
+  background: rgba(0, 0, 0, 0.24);
+  border: var(--ovela-border-width) solid var(--ovela-border-card);
+}
+
+/* Responsive Media Frame (.ovela-media) — artwork, covers, previews */
+.ovela-media {
+  position: relative;
+  width: 100%;
+  max-width: 128px;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--ovela-radius-md);
+  background: var(--ovela-glass-regular);
+  border: var(--ovela-border-width) solid var(--ovela-border-regular);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ovela-text-muted);
+  flex-shrink: 0;
+}
+
+.ovela-media--sm { max-width: 96px; border-radius: var(--ovela-radius-sm); }
+.ovela-media--md { max-width: 128px; }
+.ovela-media--lg { max-width: 200px; border-radius: 20px; }
+.ovela-media--xl { max-width: 260px; border-radius: var(--ovela-radius-lg); }
+.ovela-media--wide { aspect-ratio: 16 / 9; max-width: 100%; }
+
+.ovela-media > img,
+.ovela-media > video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* General Control Toolbar & Bounded Range Group (.ovela-toolbar / .ovela-range-group) */
+.ovela-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--ovela-space-sm) var(--ovela-space-md);
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--ovela-radius-sm);
+  background: var(--ovela-glass-subtle);
+  border: var(--ovela-border-width) solid var(--ovela-border-card);
+}
+
+.ovela-toolbar-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ovela-space-sm);
+  min-width: 0;
+}
+
+.ovela-range-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ovela-space-sm);
+  width: 160px;
+  max-width: 100%;
+  flex: 0 1 160px;
+}
+
+.ovela-range-group--sm { width: 120px; flex-basis: 120px; }
+.ovela-range-group--lg { width: 220px; flex-basis: 220px; }
+
+.ovela-range-group .ovela-slider {
+  flex: 1 1 auto;
+  min-width: 64px;
+}
+
+/* High-Contrast Light Frame (.ovela-light-frame) — QR codes, barcodes, light previews */
+.ovela-light-frame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 180px;
+  aspect-ratio: 1 / 1;
+  padding: 12px;
+  border-radius: var(--ovela-radius-md);
+  background: #ffffff;
+  color: #0e0e10;
+  border: var(--ovela-border-width) solid var(--ovela-border-strong);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.ovela-light-frame--sm { max-width: 140px; border-radius: var(--ovela-radius-sm); }
+.ovela-light-frame--lg { max-width: 220px; }
+
+.ovela-light-frame > img,
+.ovela-light-frame > svg,
+.ovela-light-frame > canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Empty State (.ovela-empty-state) — 1:1 parity with Android OvelaEmptyState */
+.ovela-empty-state {
+  width: 100%;
+  padding: var(--ovela-space-xl) var(--ovela-space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--ovela-space-sm);
+}
+
+.ovela-empty-state-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--ovela-glass-regular);
+  border: var(--ovela-border-width) solid var(--ovela-border-subtle);
+  color: var(--ovela-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--ovela-space-xs);
+}
+
+.ovela-empty-state-actions {
+  margin-top: var(--ovela-space-sm);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ovela-space-sm);
+}
