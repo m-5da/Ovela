@@ -207,10 +207,11 @@
           <!-- TAB 3: OVERLAYS & SHEETS -->
           <section class="tab-panel" data-tab="overlays">
             <div class="ovela-card" data-section="sheets">
-              <div class="ovela-section-header">Bottom Sheet Gallery</div>
+              <div class="ovela-section-header">Bottom Sheet Gallery & Side Drawer</div>
               <button class="ovela-btn ovela-btn--tonal ovela-btn--full" data-open-sheet="sheetSearch">1. Search & Select Sheet</button>
               <button class="ovela-btn ovela-btn--secondary ovela-btn--full" data-open-sheet="sheetForm">2. Form & Editor Sheet</button>
               <button class="ovela-btn ovela-btn--secondary ovela-btn--full" data-open-sheet="sheetActions">3. Quick Action Menu Sheet</button>
+              <button class="ovela-btn ovela-btn--secondary ovela-btn--full" id="openOverlayDrawerBtn" type="button">4. Right Side Drawer (Desktop Editor)</button>
             </div>
 
             <div class="ovela-card" data-section="dialogs">
@@ -226,6 +227,16 @@
 
           <!-- TAB 4: ADMIN CONSOLE & MEDIA LIBRARY -->
           <section class="tab-panel" data-tab="console">
+            <!-- Workspace Width Option Bar -->
+            <div class="ovela-row ovela-row--wrap" data-section="workspace">
+              <span class="ovela-caption">Workspace Width</span>
+              <div class="ovela-btn-row" id="workspaceWidthChips">
+                <button class="ovela-chip" type="button" data-width="standard" aria-pressed="false">Standard 1240</button>
+                <button class="ovela-chip" type="button" data-width="wide" aria-pressed="true">Wide 1560</button>
+                <button class="ovela-chip" type="button" data-width="full" aria-pressed="false">Full</button>
+              </div>
+            </div>
+
             <!-- 4-Column Stat Grid -->
             <div class="ovela-grid ovela-grid--4" data-section="metrics">
               <div class="ovela-stat">
@@ -282,207 +293,245 @@
               </div>
             </div>
 
-            <!-- Broadcast Settings + Select Boxes -->
-            <div class="ovela-card" data-section="broadcast">
-              <div class="ovela-section-header">Broadcast & Access Settings</div>
-              <label class="ovela-list-item ovela-list-item--glass ovela-list-item--clickable">
-                <div class="ovela-list-item-body">
-                  <span class="ovela-subtitle">Live Stream CAST</span>
-                  <span class="ovela-caption">Enable live HLS stream packaging on port 8443</span>
-                </div>
-                <span class="ovela-switch">
-                  <input type="checkbox" checked />
-                  <span class="ovela-switch-track"></span>
-                  <span class="ovela-switch-thumb"></span>
-                </span>
-              </label>
-              <div class="ovela-grid ovela-grid--2">
-                <div class="ovela-field">
-                  <label class="ovela-field-label" for="bitrateSelect">Output Profile</label>
-                  <div class="ovela-select-wrap">
-                    <select class="ovela-select" id="bitrateSelect">
-                      <option value="flac">Lossless FLAC (24-bit / 96 kHz)</option>
-                      <option value="opus-256">Opus 256 kbps (Transparent)</option>
-                      <option value="opus-128">Opus 128 kbps (Mobile)</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="ovela-field">
-                  <label class="ovela-field-label" for="accessSelect">Access Mode</label>
-                  <div class="ovela-select-wrap">
-                    <select class="ovela-select" id="accessSelect">
-                      <option value="private">Private Token Required</option>
-                      <option value="public">Public Station</option>
-                      <option value="scheduled">Scheduled Window</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Stream Endpoints, Readonly URL, Secret & Logs -->
-            <div class="ovela-card" data-section="endpoints">
-              <div class="ovela-section-header">Endpoints, Credentials & Live Logs</div>
-              <div class="ovela-field">
-                <label class="ovela-field-label" for="streamUrlInput">Master Playlist URL (Read-only)</label>
-                <div class="ovela-input-box ovela-input-box--readonly ovela-input-box--mono">
-                  <input id="streamUrlInput" type="text" readonly value="https://radio.example.com/hls/master.m3u8" />
-                  <button class="ovela-input-action" type="button" data-copy-target="streamUrlInput" aria-label="Copy URL">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                  </button>
-                </div>
-              </div>
-              <div class="ovela-field">
-                <label class="ovela-field-label" for="operatorSecretInput">OperatorSecret</label>
-                <div class="ovela-input-box ovela-input-box--mono">
-                  <input id="operatorSecretInput" type="password" value="ovela_live_9f83a7c2e1b4d056" />
-                  <button class="ovela-input-action" type="button" data-toggle-secret="operatorSecretInput" aria-label="Toggle secret visibility" aria-pressed="false">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                  </button>
-                  <button class="ovela-input-action" type="button" data-copy-target="operatorSecretInput" aria-label="Copy secret">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                  </button>
-                </div>
-              </div>
-              <div class="ovela-code">
-                <span class="ovela-code-text" id="tokenCode">Bearer ovl_priv_7c21f9a0e4b831d5</span>
-                <button class="ovela-input-action" type="button" data-copy-target="tokenCode" aria-label="Copy token">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                </button>
-              </div>
-              <pre class="ovela-code ovela-code--block">[11:18:02] HLS segment #4092 muxed (FLAC 24/96 · 4.00s · 1.84 MiB)
-[11:18:06] Listener connected · 192.168.1.44 (CLARO Android 0.1.0)
-[11:18:10] Sync lyrics attached · track_id=1084 (lrclib.net)</pre>
-            </div>
-
-            <!-- File Upload Dropzone -->
-            <div class="ovela-card" data-section="media">
-              <div class="ovela-section-header">Media Upload Dropzone</div>
-              <div class="ovela-dropzone" id="mediaDropzone">
-                <input type="file" multiple accept=".flac,.opus,.wav,.lrc,image/*" />
-                <span class="ovela-dropzone-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                </span>
-                <span class="ovela-subtitle">Drop audio, .lrc lyrics, or artwork here</span>
-                <span class="ovela-caption">Supports FLAC, Opus, WAV, LRC, PNG/JPEG · Click to browse</span>
-              </div>
-            </div>
-
-            <!-- Track Queue with Thumb, Badges, and Actions -->
-            <div class="ovela-card" data-section="media">
-              <div class="ovela-section-header">Broadcast Queue (Thumb + Meta Badges + Actions)</div>
-              <div class="ovela-scroll-box ovela-scroll-box--sm ovela-scroll-box--bordered">
-                <div class="ovela-stack ovela-stack--sm">
-                  <div class="ovela-list-item ovela-list-item--glass">
-                    <div class="ovela-thumb">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <!-- 2:1 Cockpit Grid (Left 67%: Data Table + Media / Right 33% sticky: Broadcast + Endpoints) -->
+            <div class="ovela-grid ovela-grid--2-1" id="consoleCockpit">
+              <!-- LEFT COLUMN (67%) -->
+              <div class="ovela-stack" id="consoleLeftCol">
+                <!-- Dense Data Table -->
+                <div class="ovela-table-wrap ovela-table-wrap--scroll" data-section="table">
+                  <div class="ovela-table-bar">
+                    <span class="ovela-label" id="tableSelectionLabel">Library Tracks (15)</span>
+                    <div class="ovela-btn-row">
+                      <button class="ovela-chip" type="button" id="tableClearSelBtn" disabled>Clear Selection</button>
                     </div>
-                    <div class="ovela-list-item-body">
-                      <span class="ovela-subtitle">A Little More Blue</span>
-                      <div class="ovela-list-item-meta">
-                        <span class="ovela-caption">Uza · Made of Light</span>
-                        <span class="ovela-badge ovela-badge--mono ovela-badge--active">FLAC 24/96</span>
-                        <span class="ovela-badge">LRC</span>
+                  </div>
+                  <div class="ovela-table-scroll">
+                    <table class="ovela-table ovela-table--compact" id="trackTable">
+                      <thead>
+                        <tr>
+                          <th class="ovela-table-col--check">
+                            <input type="checkbox" class="ovela-checkbox" id="tableSelectAll" aria-label="Select all tracks" />
+                          </th>
+                          <th><button type="button" class="ovela-table-sort" data-sort-key="title">Title</button></th>
+                          <th><button type="button" class="ovela-table-sort" data-sort-key="artist">Artist</button></th>
+                          <th class="ovela-table-col--tight">Quality</th>
+                          <th class="ovela-table-col--tight">Lyrics</th>
+                          <th class="ovela-table-col--tight">Playlist</th>
+                          <th class="ovela-table-col--num"><button type="button" class="ovela-table-sort" data-sort-key="duration">Duration</button></th>
+                          <th class="ovela-table-col--actions"><span class="ovela-sr-only">Actions</span></th>
+                        </tr>
+                      </thead>
+                      <tbody id="trackTableBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- File Upload Dropzone -->
+                <div class="ovela-card" data-section="media">
+                  <div class="ovela-section-header">Media Upload Dropzone</div>
+                  <div class="ovela-dropzone" id="mediaDropzone">
+                    <input type="file" multiple accept=".flac,.opus,.wav,.lrc,image/*" />
+                    <span class="ovela-dropzone-icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    </span>
+                    <span class="ovela-subtitle">Drop audio, .lrc lyrics, or artwork here</span>
+                    <span class="ovela-caption">Supports FLAC, Opus, WAV, LRC, PNG/JPEG · Click to browse</span>
+                  </div>
+                </div>
+
+                <!-- Track Queue with Thumb, Badges, and Actions -->
+                <div class="ovela-card" data-section="media">
+                  <div class="ovela-section-header">Broadcast Queue (Thumb + Meta Badges + Actions)</div>
+                  <div class="ovela-scroll-box ovela-scroll-box--sm ovela-scroll-box--bordered">
+                    <div class="ovela-stack ovela-stack--sm">
+                      <div class="ovela-list-item ovela-list-item--glass">
+                        <div class="ovela-thumb">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                        </div>
+                        <div class="ovela-list-item-body">
+                          <span class="ovela-subtitle">A Little More Blue</span>
+                          <div class="ovela-list-item-meta">
+                            <span class="ovela-caption">Uza · Made of Light</span>
+                            <span class="ovela-badge ovela-badge--mono ovela-badge--active">FLAC 24/96</span>
+                            <span class="ovela-badge">LRC</span>
+                          </div>
+                        </div>
+                        <div class="ovela-list-item-actions">
+                          <button class="ovela-input-action" type="button" data-toast="Playing next|info" aria-label="Play track">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                          </button>
+                          <button class="ovela-input-action" type="button" data-toast="Removed from queue|danger" aria-label="Remove track">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="ovela-list-item ovela-list-item--glass">
+                        <div class="ovela-thumb">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                        </div>
+                        <div class="ovela-list-item-body">
+                          <span class="ovela-subtitle">Bittersweet Transit</span>
+                          <div class="ovela-list-item-meta">
+                            <span class="ovela-caption">littleconlony · Passing Horizons</span>
+                            <span class="ovela-badge ovela-badge--mono">OPUS 256k</span>
+                            <span class="ovela-badge ovela-badge--muted">LRC 없음</span>
+                          </div>
+                        </div>
+                        <div class="ovela-list-item-actions">
+                          <button class="ovela-input-action" type="button" data-toast="Playing next|info" aria-label="Play track">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                          </button>
+                          <button class="ovela-input-action" type="button" data-toast="Removed from queue|danger" aria-label="Remove track">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="ovela-list-item ovela-list-item--glass">
+                        <div class="ovela-thumb">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                        </div>
+                        <div class="ovela-list-item-body">
+                          <span class="ovela-subtitle">Ascending Horizons</span>
+                          <div class="ovela-list-item-meta">
+                            <span class="ovela-caption">littleconlony · Passing Horizons</span>
+                            <span class="ovela-badge ovela-badge--mono ovela-badge--active">FLAC 24/48</span>
+                            <span class="ovela-badge">LRC</span>
+                          </div>
+                        </div>
+                        <div class="ovela-list-item-actions">
+                          <button class="ovela-input-action" type="button" data-toast="Playing next|info" aria-label="Play track">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                          </button>
+                          <button class="ovela-input-action" type="button" data-toast="Removed from queue|danger" aria-label="Remove track">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                          </button>
+                        </div>
                       </div>
                     </div>
-                    <div class="ovela-list-item-actions">
-                      <button class="ovela-input-action" type="button" data-toast="Playing next|info" aria-label="Play track">
+                  </div>
+                </div>
+
+                <!-- Toolbar, Media Frame, Light Frame (QR), and Empty State -->
+                <div class="ovela-card" data-section="media">
+                  <div class="ovela-section-header">Toolbar, Media Frame, Light Frame & Empty State</div>
+                  <div class="ovela-toolbar">
+                    <div class="ovela-toolbar-group">
+                      <button class="ovela-icon-btn ovela-icon-btn--circle" type="button" data-toast="Play / Pause|info" aria-label="Play or Pause">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
                       </button>
-                      <button class="ovela-input-action" type="button" data-toast="Removed from queue|danger" aria-label="Remove track">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-                      </button>
+                      <div class="ovela-range-group">
+                        <button class="ovela-input-action" type="button" data-toast="Muted|info" aria-label="Mute">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                        </button>
+                        <input type="range" class="ovela-slider" min="0" max="100" value="72" aria-label="Level" />
+                      </div>
+                    </div>
+                    <div class="ovela-toolbar-group">
+                      <span class="ovela-status ovela-status--active"><span class="ovela-status-dot"></span>Live</span>
+                      <span class="ovela-badge ovela-badge--mono">FLAC</span>
                     </div>
                   </div>
 
-                  <div class="ovela-list-item ovela-list-item--glass">
-                    <div class="ovela-thumb">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                  <div class="ovela-row ovela-row--start ovela-row--wrap">
+                    <div class="ovela-media ovela-media--md">
+                      <img id="mediaFrameSample" alt="Media preview" />
                     </div>
-                    <div class="ovela-list-item-body">
-                      <span class="ovela-subtitle">Bittersweet Transit</span>
-                      <div class="ovela-list-item-meta">
-                        <span class="ovela-caption">littleconlony · Passing Horizons</span>
-                        <span class="ovela-badge ovela-badge--mono">OPUS 256k</span>
-                        <span class="ovela-badge ovela-badge--muted">LRC 없음</span>
-                      </div>
-                    </div>
-                    <div class="ovela-list-item-actions">
-                      <button class="ovela-input-action" type="button" data-toast="Playing next|info" aria-label="Play track">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                      </button>
-                      <button class="ovela-input-action" type="button" data-toast="Removed from queue|danger" aria-label="Remove track">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-                      </button>
+                    <div class="ovela-light-frame ovela-light-frame--sm" aria-label="Light code frame">
+                      <svg viewBox="0 0 21 21" fill="currentColor">
+                        <path d="M0 0h7v7H0zm2 2v3h3V2zm12-2h7v7h-7zm2 2v3h3V2zM0 14h7v7H0zm2 2v3h3v-3zm7-14h2v2H9zm0 4h2v2H9zm2 2h2v2h-2zm-2 2h2v2H9zm4 0h2v2h-2zm4 0h2v2h-2zm-6 2h2v2h-2zm4 2h2v2h-2zm4 0h2v2h-2zm-8 2h2v2H9zm4 2h2v2h-2zm4-2h2v4h-2zm-8 2h2v2H9zm4 0h2v2h-2z"/>
+                      </svg>
                     </div>
                   </div>
 
-                  <div class="ovela-list-item ovela-list-item--glass">
-                    <div class="ovela-thumb">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-                    </div>
-                    <div class="ovela-list-item-body">
-                      <span class="ovela-subtitle">Ascending Horizons</span>
-                      <div class="ovela-list-item-meta">
-                        <span class="ovela-caption">littleconlony · Passing Horizons</span>
-                        <span class="ovela-badge ovela-badge--mono ovela-badge--active">FLAC 24/48</span>
-                        <span class="ovela-badge">LRC</span>
-                      </div>
-                    </div>
-                    <div class="ovela-list-item-actions">
-                      <button class="ovela-input-action" type="button" data-toast="Playing next|info" aria-label="Play track">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                      </button>
-                      <button class="ovela-input-action" type="button" data-toast="Removed from queue|danger" aria-label="Remove track">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-                      </button>
+                  <hr class="ovela-divider" />
+                  <div class="ovela-empty-state">
+                    <span class="ovela-empty-state-icon">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+                    </span>
+                    <p class="ovela-title">Nothing here yet</p>
+                    <p class="ovela-body">Items matching your filter or uploaded files will appear here.</p>
+                    <div class="ovela-empty-state-actions">
+                      <button class="ovela-btn ovela-btn--tonal" type="button" data-toast="Action triggered|info">Add Item</button>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <!-- Toolbar, Media Frame, Light Frame (QR), and Empty State -->
-            <div class="ovela-card" data-section="media">
-              <div class="ovela-section-header">Toolbar, Media Frame, Light Frame & Empty State</div>
-              <div class="ovela-toolbar">
-                <div class="ovela-toolbar-group">
-                  <button class="ovela-icon-btn ovela-icon-btn--circle" type="button" data-toast="Play / Pause|info" aria-label="Play or Pause">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                  </button>
-                  <div class="ovela-range-group">
-                    <button class="ovela-input-action" type="button" data-toast="Muted|info" aria-label="Mute">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <!-- RIGHT COLUMN (33%, sticky) -->
+              <div class="ovela-stack ovela-sticky" id="consoleRightCol">
+                <!-- Broadcast Settings + Select Boxes -->
+                <div class="ovela-card" data-section="broadcast">
+                  <div class="ovela-section-header">Broadcast & Access Settings</div>
+                  <label class="ovela-list-item ovela-list-item--glass ovela-list-item--clickable">
+                    <div class="ovela-list-item-body">
+                      <span class="ovela-subtitle">Live Stream CAST</span>
+                      <span class="ovela-caption">HLS packaging on port 8443</span>
+                    </div>
+                    <span class="ovela-switch">
+                      <input type="checkbox" checked />
+                      <span class="ovela-switch-track"></span>
+                      <span class="ovela-switch-thumb"></span>
+                    </span>
+                  </label>
+                  <div class="ovela-stack ovela-stack--md">
+                    <div class="ovela-field">
+                      <label class="ovela-field-label" for="bitrateSelect">Output Profile</label>
+                      <div class="ovela-select-wrap">
+                        <select class="ovela-select" id="bitrateSelect">
+                          <option value="flac">Lossless FLAC (24-bit / 96 kHz)</option>
+                          <option value="opus-256">Opus 256 kbps (Transparent)</option>
+                          <option value="opus-128">Opus 128 kbps (Mobile)</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="ovela-field">
+                      <label class="ovela-field-label" for="accessSelect">Access Mode</label>
+                      <div class="ovela-select-wrap">
+                        <select class="ovela-select" id="accessSelect">
+                          <option value="private">Private Token Required</option>
+                          <option value="public">Public Station</option>
+                          <option value="scheduled">Scheduled Window</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Stream Endpoints, Readonly URL, Secret & Logs -->
+                <div class="ovela-card" data-section="endpoints">
+                  <div class="ovela-section-header">Endpoints, Credentials & Logs</div>
+                  <div class="ovela-field">
+                    <label class="ovela-field-label" for="streamUrlInput">Master Playlist URL (Read-only)</label>
+                    <div class="ovela-input-box ovela-input-box--readonly ovela-input-box--mono">
+                      <input id="streamUrlInput" type="text" readonly value="https://radio.example.com/hls/master.m3u8" />
+                      <button class="ovela-input-action" type="button" data-copy-target="streamUrlInput" aria-label="Copy URL">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="ovela-field">
+                    <label class="ovela-field-label" for="operatorSecretInput">OperatorSecret</label>
+                    <div class="ovela-input-box ovela-input-box--mono">
+                      <input id="operatorSecretInput" type="password" value="ovela_live_9f83a7c2e1b4d056" />
+                      <button class="ovela-input-action" type="button" data-toggle-secret="operatorSecretInput" aria-label="Toggle secret visibility" aria-pressed="false">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                      </button>
+                      <button class="ovela-input-action" type="button" data-copy-target="operatorSecretInput" aria-label="Copy secret">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="ovela-code">
+                    <span class="ovela-code-text" id="tokenCode">Bearer ovl_priv_7c21f9a0e4b831d5</span>
+                    <button class="ovela-input-action" type="button" data-copy-target="tokenCode" aria-label="Copy token">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                     </button>
-                    <input type="range" class="ovela-slider" min="0" max="100" value="72" aria-label="Level" />
                   </div>
-                </div>
-                <div class="ovela-toolbar-group">
-                  <span class="ovela-status ovela-status--active"><span class="ovela-status-dot"></span>Live</span>
-                  <span class="ovela-badge ovela-badge--mono">FLAC</span>
-                </div>
-              </div>
-
-              <div class="ovela-row ovela-row--start ovela-row--wrap">
-                <div class="ovela-media ovela-media--md">
-                  <img id="mediaFrameSample" alt="Media preview" />
-                </div>
-                <div class="ovela-light-frame ovela-light-frame--sm" aria-label="Light code frame">
-                  <svg viewBox="0 0 21 21" fill="currentColor">
-                    <path d="M0 0h7v7H0zm2 2v3h3V2zm12-2h7v7h-7zm2 2v3h3V2zM0 14h7v7H0zm2 2v3h3v-3zm7-14h2v2H9zm0 4h2v2H9zm2 2h2v2h-2zm-2 2h2v2H9zm4 0h2v2h-2zm4 0h2v2h-2zm-6 2h2v2h-2zm4 2h2v2h-2zm4 0h2v2h-2zm-8 2h2v2H9zm4 2h2v2h-2zm4-2h2v4h-2zm-8 2h2v2H9zm4 0h2v2h-2z"/>
-                  </svg>
-                </div>
-              </div>
-
-              <hr class="ovela-divider" />
-              <div class="ovela-empty-state">
-                <span class="ovela-empty-state-icon">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
-                </span>
-                <p class="ovela-title">Nothing here yet</p>
-                <p class="ovela-body">Items matching your filter or uploaded files will appear here.</p>
-                <div class="ovela-empty-state-actions">
-                  <button class="ovela-btn ovela-btn--tonal" type="button" data-toast="Action triggered|info">Add Item</button>
+                  <pre class="ovela-code ovela-code--block">[11:18:02] HLS #4092 muxed (FLAC 24/96)
+[11:18:06] Connected · 192.168.1.44
+[11:18:10] Lyrics attached · id=1084</pre>
                 </div>
               </div>
             </div>
@@ -589,6 +638,58 @@
     </div>
   </div>
 
+  <!-- Right Side Drawer (Desktop Editor) -->
+  <div class="ovela-drawer-overlay" id="trackEditorDrawer" data-open="false">
+    <aside class="ovela-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="ovela-drawer-header">
+        <div>
+          <h2 class="ovela-headline" id="drawerTitle">Edit Track</h2>
+          <p class="ovela-caption" id="drawerSubtitle">Update metadata, playlist, and synced lyrics</p>
+        </div>
+        <button class="ovela-icon-btn ovela-icon-btn--circle" type="button" data-close-drawer aria-label="Close drawer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="ovela-drawer-body">
+        <div class="ovela-field">
+          <label class="ovela-field-label" for="drawerTrackTitle">Title</label>
+          <div class="ovela-input-box">
+            <input id="drawerTrackTitle" type="text" value="A Little More Blue" />
+          </div>
+        </div>
+        <div class="ovela-field">
+          <label class="ovela-field-label" for="drawerTrackArtist">Artist</label>
+          <div class="ovela-input-box">
+            <input id="drawerTrackArtist" type="text" value="Uza" />
+          </div>
+        </div>
+        <div class="ovela-field">
+          <label class="ovela-field-label" for="drawerTrackPlaylist">Playlist</label>
+          <div class="ovela-select-wrap">
+            <select class="ovela-select" id="drawerTrackPlaylist">
+              <option value="Morning">Morning</option>
+              <option value="Late Night">Late Night</option>
+              <option value="Favorites">Favorites</option>
+              <option value="Studio Mix">Studio Mix</option>
+            </select>
+          </div>
+        </div>
+        <div class="ovela-field">
+          <label class="ovela-field-label" for="drawerTrackLyrics">Lyrics (.lrc)</label>
+          <div class="ovela-input-box">
+            <textarea id="drawerTrackLyrics" rows="8" placeholder="[00:12.40] Paste LRC lyrics here...">[00:08.12] Soft light across the glass
+[00:14.80] Quiet signals passing fast
+[00:21.30] Hold the evening tone in view</textarea>
+          </div>
+        </div>
+      </div>
+      <div class="ovela-drawer-footer">
+        <button class="ovela-btn ovela-btn--ghost" type="button" data-close-drawer>Cancel</button>
+        <button class="ovela-btn ovela-btn--primary" type="button" id="drawerSaveBtn">Save</button>
+      </div>
+    </aside>
+  </div>
+
   <script type="module">
     import {
       initOvela,
@@ -597,6 +698,8 @@
       closeOvelaSheet,
       openOvelaDialog,
       closeOvelaDialog,
+      openOvelaDrawer,
+      closeOvelaDrawer,
       showOvelaToast
     } from "../src/ovela.js";
 
@@ -696,12 +799,32 @@
         sections: [
           ["all", "All"],
           ["metrics", "Metrics (2–4 Col)"],
+          ["table", "Data Table"],
           ["broadcast", "Broadcast & Select"],
           ["endpoints", "Endpoints & Logs"],
           ["media", "Upload & Queue"]
         ]
       }
     };
+
+    const pageShell = document.querySelector(".ovela-page");
+    let consoleWidthMode = "wide";
+
+    function applyWorkspaceWidth(mode) {
+      pageShell.classList.remove("ovela-page--wide", "ovela-page--full");
+      if (mode === "wide") pageShell.classList.add("ovela-page--wide");
+      else if (mode === "full") pageShell.classList.add("ovela-page--full");
+      document.querySelectorAll("#workspaceWidthChips .ovela-chip").forEach((c) => {
+        c.setAttribute("aria-pressed", c.dataset.width === mode ? "true" : "false");
+      });
+    }
+
+    document.getElementById("workspaceWidthChips").addEventListener("click", (e) => {
+      const btn = e.target.closest(".ovela-chip");
+      if (!btn) return;
+      consoleWidthMode = btn.dataset.width;
+      applyWorkspaceWidth(consoleWidthMode);
+    });
 
     const railSubNav = document.getElementById("railSubNav");
     let activeTab = "theme";
@@ -712,6 +835,17 @@
       panel.querySelectorAll("[data-section]").forEach((el) => {
         el.hidden = sectionId !== "all" && el.dataset.section !== sectionId;
       });
+      if (tabId === "console") {
+        const leftCol = document.getElementById("consoleLeftCol");
+        const rightCol = document.getElementById("consoleRightCol");
+        const cockpit = document.getElementById("consoleCockpit");
+        const leftVisible = Array.from(leftCol.querySelectorAll("[data-section]")).some((el) => !el.hidden);
+        const rightVisible = Array.from(rightCol.querySelectorAll("[data-section]")).some((el) => !el.hidden);
+        leftCol.hidden = !leftVisible;
+        rightCol.hidden = !rightVisible;
+        cockpit.classList.toggle("ovela-grid--2-1", leftVisible && rightVisible);
+        cockpit.hidden = !leftVisible && !rightVisible;
+      }
       railSubNav.querySelectorAll(".ovela-rail-nav-btn").forEach((b) => {
         if (b.dataset.railSection === sectionId) b.setAttribute("aria-current", "page");
         else b.removeAttribute("aria-current");
@@ -746,6 +880,7 @@
         document.querySelectorAll(".tab-panel").forEach((p) => {
           p.classList.toggle("is-active", p.dataset.tab === id);
         });
+        applyWorkspaceWidth(id === "console" ? consoleWidthMode : "standard");
         const meta = tabMeta[id];
         document.getElementById("pageTitle").textContent = meta.title;
         document.getElementById("pageSubtitle").textContent = meta.sub;
@@ -887,6 +1022,178 @@
       closeOvelaDialog(demoDialog);
       showOvelaToast("Deleted item", "danger");
     });
+
+    // Dense Data Table + Right Side Drawer Editor (zero inline styles)
+    const tableTracks = [
+      { id: 1, title: "A Little More Blue", artist: "Uza", quality: "FLAC 24/96", active: true, lyrics: "LRC", playlist: "Morning", duration: "03:42", sec: 222 },
+      { id: 2, title: "Bittersweet Transit", artist: "littleconlony", quality: "OPUS 256k", active: false, lyrics: "None", playlist: "Late Night", duration: "04:08", sec: 248 },
+      { id: 3, title: "Ascending Horizons", artist: "littleconlony", quality: "FLAC 24/48", active: true, lyrics: "LRC", playlist: "Favorites", duration: "03:19", sec: 199 },
+      { id: 4, title: "Dash forward.", artist: "littleconlony", quality: "FLAC 24/96", active: true, lyrics: "LRC", playlist: "Studio Mix", duration: "03:04", sec: 184 },
+      { id: 5, title: "Daybreak", artist: "littleconlony", quality: "FLAC 16/44", active: true, lyrics: "LRC", playlist: "Morning", duration: "03:45", sec: 225 },
+      { id: 6, title: "Drift Horizon", artist: "littleconlony", quality: "OPUS 256k", active: false, lyrics: "None", playlist: "Late Night", duration: "02:59", sec: 179 },
+      { id: 7, title: "Endless Sky", artist: "AltNya", quality: "FLAC 24/96", active: true, lyrics: "LRC", playlist: "Favorites", duration: "03:37", sec: 217 },
+      { id: 8, title: "Fake Idol", artist: "trainpuck", quality: "WAV 24/48", active: true, lyrics: "LRC", playlist: "Studio Mix", duration: "04:13", sec: 253 },
+      { id: 9, title: "Freedom at the End", artist: "MIsMLi", quality: "FLAC 24/96", active: true, lyrics: "LRC", playlist: "Favorites", duration: "03:51", sec: 231 },
+      { id: 10, title: "Future Flight", artist: "AltNya", quality: "OPUS 128k", active: false, lyrics: "None", playlist: "Morning", duration: "03:56", sec: 236 },
+      { id: 11, title: "Glass Horizon", artist: "Uza", quality: "FLAC 24/96", active: true, lyrics: "LRC", playlist: "Favorites", duration: "03:28", sec: 208 },
+      { id: 12, title: "Lunar Drift", artist: "MIsMLi", quality: "OPUS 256k", active: false, lyrics: "None", playlist: "Late Night", duration: "04:02", sec: 242 },
+      { id: 13, title: "Midnight Echo", artist: "trainpuck", quality: "FLAC 24/48", active: true, lyrics: "LRC", playlist: "Late Night", duration: "03:49", sec: 229 },
+      { id: 14, title: "Silver Thread", artist: "AltNya", quality: "FLAC 16/44", active: true, lyrics: "LRC", playlist: "Morning", duration: "03:14", sec: 194 },
+      { id: 15, title: "Uplifting Horizons", artist: "MIsMLi", quality: "FLAC 24/96", active: true, lyrics: "LRC", playlist: "Favorites", duration: "03:33", sec: 213 }
+    ];
+    const selectedIds = new Set();
+    let sortKey = null;
+    let sortDir = "asc";
+    let editingTrackId = null;
+
+    const trackTableBody = document.getElementById("trackTableBody");
+    const tableSelectAll = document.getElementById("tableSelectAll");
+    const tableSelectionLabel = document.getElementById("tableSelectionLabel");
+    const tableClearSelBtn = document.getElementById("tableClearSelBtn");
+    const trackEditorDrawer = document.getElementById("trackEditorDrawer");
+    const drawerTrackTitle = document.getElementById("drawerTrackTitle");
+    const drawerTrackArtist = document.getElementById("drawerTrackArtist");
+    const drawerTrackPlaylist = document.getElementById("drawerTrackPlaylist");
+
+    function syncTableSelectionUI() {
+      const count = selectedIds.size;
+      tableSelectionLabel.textContent = count > 0 ? `${count} selected` : `Library Tracks (${tableTracks.length})`;
+      tableClearSelBtn.disabled = count === 0;
+      tableSelectAll.checked = count > 0 && count === tableTracks.length;
+      tableSelectAll.indeterminate = count > 0 && count < tableTracks.length;
+    }
+
+    function openTrackDrawer(track) {
+      editingTrackId = track.id;
+      drawerTrackTitle.value = track.title;
+      drawerTrackArtist.value = track.artist;
+      drawerTrackPlaylist.value = track.playlist;
+      drawerTrackPlaylist.dispatchEvent(new Event("change", { bubbles: true }));
+      openOvelaDrawer(trackEditorDrawer);
+    }
+
+    function renderTrackTable() {
+      const rows = [...tableTracks];
+      if (sortKey) {
+        rows.sort((a, b) => {
+          const av = sortKey === "duration" ? a.sec : a[sortKey].toLowerCase();
+          const bv = sortKey === "duration" ? b.sec : b[sortKey].toLowerCase();
+          if (av < bv) return sortDir === "asc" ? -1 : 1;
+          if (av > bv) return sortDir === "asc" ? 1 : -1;
+          return 0;
+        });
+      }
+      trackTableBody.textContent = "";
+      for (const track of rows) {
+        const tr = document.createElement("tr");
+        const isSelected = selectedIds.has(track.id);
+        tr.dataset.selected = isSelected ? "true" : "false";
+
+        const tdCheck = document.createElement("td");
+        tdCheck.className = "ovela-table-col--check";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.className = "ovela-checkbox";
+        cb.checked = isSelected;
+        cb.setAttribute("aria-label", `Select ${track.title}`);
+        cb.addEventListener("change", () => {
+          if (cb.checked) selectedIds.add(track.id);
+          else selectedIds.delete(track.id);
+          tr.dataset.selected = cb.checked ? "true" : "false";
+          syncTableSelectionUI();
+        });
+        tdCheck.appendChild(cb);
+
+        const tdTitle = document.createElement("td");
+        tdTitle.className = "ovela-table-primary ovela-table-truncate";
+        tdTitle.textContent = track.title;
+
+        const tdArtist = document.createElement("td");
+        tdArtist.className = "ovela-table-truncate";
+        tdArtist.textContent = track.artist;
+
+        const tdQuality = document.createElement("td");
+        tdQuality.className = "ovela-table-col--tight";
+        const qBadge = document.createElement("span");
+        qBadge.className = `ovela-badge ovela-badge--mono${track.active ? " ovela-badge--active" : ""}`;
+        qBadge.textContent = track.quality;
+        tdQuality.appendChild(qBadge);
+
+        const tdLyrics = document.createElement("td");
+        tdLyrics.className = "ovela-table-col--tight";
+        const lBadge = document.createElement("span");
+        lBadge.className = `ovela-badge${track.lyrics === "None" ? " ovela-badge--muted" : ""}`;
+        lBadge.textContent = track.lyrics;
+        tdLyrics.appendChild(lBadge);
+
+        const tdPlaylist = document.createElement("td");
+        tdPlaylist.className = "ovela-table-col--tight";
+        tdPlaylist.textContent = track.playlist;
+
+        const tdDur = document.createElement("td");
+        tdDur.className = "ovela-table-col--num ovela-table-col--mono";
+        tdDur.textContent = track.duration;
+
+        const tdAction = document.createElement("td");
+        tdAction.className = "ovela-table-col--actions";
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "ovela-input-action";
+        editBtn.setAttribute("aria-label", `Edit ${track.title}`);
+        editBtn.textContent = "Edit";
+        editBtn.addEventListener("click", () => openTrackDrawer(track));
+        tdAction.appendChild(editBtn);
+
+        tr.append(tdCheck, tdTitle, tdArtist, tdQuality, tdLyrics, tdPlaylist, tdDur, tdAction);
+        trackTableBody.appendChild(tr);
+      }
+      document.querySelectorAll(".ovela-table-sort").forEach((btn) => {
+        if (btn.dataset.sortKey === sortKey) btn.dataset.sort = sortDir;
+        else delete btn.dataset.sort;
+      });
+      syncTableSelectionUI();
+    }
+
+    document.querySelectorAll(".ovela-table-sort").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.sortKey;
+        if (sortKey === key) sortDir = sortDir === "asc" ? "desc" : "asc";
+        else {
+          sortKey = key;
+          sortDir = "asc";
+        }
+        renderTrackTable();
+      });
+    });
+
+    tableSelectAll.addEventListener("change", () => {
+      selectedIds.clear();
+      if (tableSelectAll.checked) tableTracks.forEach((t) => selectedIds.add(t.id));
+      renderTrackTable();
+    });
+
+    tableClearSelBtn.addEventListener("click", () => {
+      selectedIds.clear();
+      renderTrackTable();
+    });
+
+    document.getElementById("drawerSaveBtn").addEventListener("click", () => {
+      const target = tableTracks.find((t) => t.id === editingTrackId);
+      if (target) {
+        target.title = drawerTrackTitle.value.trim() || target.title;
+        target.artist = drawerTrackArtist.value.trim() || target.artist;
+        target.playlist = drawerTrackPlaylist.value;
+        renderTrackTable();
+        showOvelaToast(`Saved '${target.title}'`, "success");
+      }
+      closeOvelaDrawer(trackEditorDrawer);
+    });
+
+    document.getElementById("openOverlayDrawerBtn").addEventListener("click", () => {
+      openTrackDrawer(tableTracks[0]);
+    });
+
+    renderTrackTable();
   </script>
 </body>
 </html>

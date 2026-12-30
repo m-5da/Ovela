@@ -3,6 +3,7 @@
  */
 
 let toastTimer = null;
+let globalsBound = false;
 
 export function showOvelaToast(text, tone = "info", durationMs = 2400) {
   let host = document.querySelector(".ovela-toast-host");
@@ -97,6 +98,18 @@ export function openOvelaDialog(overlayEl) {
 }
 
 export function closeOvelaDialog(overlayEl) {
+  if (!overlayEl) return;
+  overlayEl.dataset.open = "false";
+}
+
+export function openOvelaDrawer(overlayEl) {
+  if (!overlayEl) return;
+  overlayEl.dataset.open = "true";
+  const focusTarget = overlayEl.querySelector('.ovela-drawer input, .ovela-drawer select, .ovela-drawer textarea, .ovela-drawer button, .ovela-drawer [tabindex]');
+  if (focusTarget) requestAnimationFrame(() => focusTarget.focus());
+}
+
+export function closeOvelaDrawer(overlayEl) {
   if (!overlayEl) return;
   overlayEl.dataset.open = "false";
 }
@@ -275,17 +288,35 @@ export function initOvela(root = document) {
   // Custom glass select menus
   root.querySelectorAll(".ovela-select-wrap").forEach(enhanceSelect);
 
-  document.addEventListener("click", (e) => {
-    document.querySelectorAll('.ovela-select-wrap[data-open="true"]').forEach((wrap) => {
-      if (!wrap.contains(e.target)) {
+  // Global document listeners registered once so repeated initOvela(drawerEl) calls stay safe
+  if (!globalsBound) {
+    globalsBound = true;
+    document.addEventListener("click", (e) => {
+      document.querySelectorAll('.ovela-select-wrap[data-open="true"]').forEach((wrap) => {
+        if (!wrap.contains(e.target)) {
+          wrap.dataset.open = "false";
+          wrap.querySelector(".ovela-select-trigger")?.setAttribute("aria-expanded", "false");
+        }
+      });
+    });
+
+    // Escape closes active dialog / drawer / sheet / select
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      document.querySelectorAll('.ovela-select-wrap[data-open="true"]').forEach((wrap) => {
         wrap.dataset.open = "false";
         wrap.querySelector(".ovela-select-trigger")?.setAttribute("aria-expanded", "false");
-      }
+      });
+      document.querySelectorAll('.ovela-dialog-overlay[data-open="true"]').forEach(closeOvelaDialog);
+      document.querySelectorAll('.ovela-drawer-overlay[data-open="true"]').forEach(closeOvelaDrawer);
+      document.querySelectorAll('.ovela-sheet-overlay[data-open="true"]').forEach(closeOvelaSheet);
     });
-  });
+  }
 
   // Collapsible cards
   root.querySelectorAll(".ovela-collapsible-card").forEach((card) => {
+    if (card.dataset.ovelaBound === "true") return;
+    card.dataset.ovelaBound = "true";
     const btn = card.querySelector(".ovela-collapsible-header");
     if (!btn) return;
     btn.setAttribute("aria-expanded", card.dataset.expanded === "true" ? "true" : "false");
@@ -297,10 +328,16 @@ export function initOvela(root = document) {
   });
 
   // Sliders
-  root.querySelectorAll(".ovela-slider").forEach(bindSlider);
+  root.querySelectorAll(".ovela-slider").forEach((slider) => {
+    if (slider.dataset.ovelaBound === "true") return;
+    slider.dataset.ovelaBound = "true";
+    bindSlider(slider);
+  });
 
   // Scroll panes -> top-edge fade
   root.querySelectorAll(".ovela-scroll-pane").forEach((pane) => {
+    if (pane.dataset.ovelaBound === "true") return;
+    pane.dataset.ovelaBound = "true";
     const syncScroll = () => {
       pane.classList.toggle("has-top-fade", pane.scrollTop > 2);
     };
@@ -310,6 +347,8 @@ export function initOvela(root = document) {
 
   // Sheets scrim + drag handle
   root.querySelectorAll(".ovela-sheet-overlay").forEach((overlay) => {
+    if (overlay.dataset.ovelaBound === "true") return;
+    overlay.dataset.ovelaBound = "true";
     overlay.addEventListener("click", (e) => {
       if (e.target === overlay) closeOvelaSheet(overlay);
     });
@@ -318,13 +357,29 @@ export function initOvela(root = document) {
 
   // Dialogs scrim
   root.querySelectorAll(".ovela-dialog-overlay").forEach((overlay) => {
+    if (overlay.dataset.ovelaBound === "true") return;
+    overlay.dataset.ovelaBound = "true";
     overlay.addEventListener("click", (e) => {
       if (e.target === overlay) closeOvelaDialog(overlay);
     });
   });
 
+  // Right side drawers scrim & close triggers
+  root.querySelectorAll(".ovela-drawer-overlay").forEach((overlay) => {
+    if (overlay.dataset.ovelaBound === "true") return;
+    overlay.dataset.ovelaBound = "true";
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closeOvelaDrawer(overlay);
+    });
+    overlay.querySelectorAll("[data-close-drawer]").forEach((btn) => {
+      btn.addEventListener("click", () => closeOvelaDrawer(overlay));
+    });
+  });
+
   // Dropzones (click + drag & drop -> dispatches CustomEvent("ovela:files", { detail: { files } }))
   root.querySelectorAll(".ovela-dropzone").forEach((zone) => {
+    if (zone.dataset.ovelaBound === "true") return;
+    zone.dataset.ovelaBound = "true";
     const fileInput = zone.querySelector('input[type="file"]');
     const emitFiles = (fileList) => {
       if (!fileList || fileList.length === 0) return;
@@ -364,6 +419,8 @@ export function initOvela(root = document) {
 
   // Secret / password visibility toggles ([data-toggle-secret="inputId"])
   root.querySelectorAll("[data-toggle-secret]").forEach((btn) => {
+    if (btn.dataset.ovelaBound === "true") return;
+    btn.dataset.ovelaBound = "true";
     btn.addEventListener("click", () => {
       const target = document.getElementById(btn.dataset.toggleSecret);
       if (!target) return;
@@ -375,6 +432,8 @@ export function initOvela(root = document) {
 
   // Copy buttons ([data-copy-target="elementId"])
   root.querySelectorAll("[data-copy-target]").forEach((btn) => {
+    if (btn.dataset.ovelaBound === "true") return;
+    btn.dataset.ovelaBound = "true";
     btn.addEventListener("click", async () => {
       const target = document.getElementById(btn.dataset.copyTarget);
       if (!target) return;
@@ -386,16 +445,5 @@ export function initOvela(root = document) {
         showOvelaToast("Copy failed", "warning");
       }
     });
-  });
-
-  // Escape closes active dialog / sheet / select
-  document.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape") return;
-    document.querySelectorAll('.ovela-select-wrap[data-open="true"]').forEach((wrap) => {
-      wrap.dataset.open = "false";
-      wrap.querySelector(".ovela-select-trigger")?.setAttribute("aria-expanded", "false");
-    });
-    document.querySelectorAll('.ovela-dialog-overlay[data-open="true"]').forEach(closeOvelaDialog);
-    document.querySelectorAll('.ovela-sheet-overlay[data-open="true"]').forEach(closeOvelaSheet);
   });
 }

@@ -81,6 +81,8 @@ Motion exists to confirm physical responsiveness, never to delay the user.
 - **Interruptibility & Reduced Motion**:
   - All transitions must remain interruptible mid-flight.
   - Always honor `@media (prefers-reduced-motion: reduce)` (and platform accessibility motion settings) by collapsing non-essential motion to near-instant opacity transitions.
+- **Zero Layout Shift on Selection**:
+  - Toggling selection, focus, or sort state on chips, tabs, checkboxes, table headers, or toolbars must **never** change element dimensions, font-weight metrics, or shift pointer targets under the user. Use constant font weights, reserved fixed indicator slots (e.g. sort carets), and `disabled` rather than show/hide in fixed toolbars.
 
 ---
 
